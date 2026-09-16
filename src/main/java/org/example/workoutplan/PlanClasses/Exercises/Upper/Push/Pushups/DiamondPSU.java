@@ -1,7 +1,7 @@
 package org.example.workoutplan.PlanClasses.Exercises.Upper.Push.Pushups;
 
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
-import org.example.workoutplan.PlanClasses.Muscles.Muscle;
+import org.example.workoutplan.PlanClasses.Muscles.MuscleInt;
 import org.example.workoutplan.PlanClasses.Muscles.FrontDelt;
 import org.example.workoutplan.PlanClasses.Muscles.Pecs;
 import org.example.workoutplan.PlanClasses.Muscles.Triceps;
@@ -10,7 +10,7 @@ import java.util.List;
 
 public class DiamondPSU implements Exercise {
     @Override
-    public List<Muscle> getSecondaryTargets() {
+    public List<MuscleInt> getSecondaryTargets() {
         return List.of(FrontDelt.get(), Pecs.get());
     }
 
@@ -25,7 +25,7 @@ public class DiamondPSU implements Exercise {
     }
 
     @Override
-    public List<Muscle> getPrimaryTargets() {
+    public List<MuscleInt> getPrimaryTargets() {
         return List.of(Triceps.get());
     }
 }

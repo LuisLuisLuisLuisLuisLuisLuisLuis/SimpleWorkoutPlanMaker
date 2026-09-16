@@ -1,7 +1,7 @@
 package org.example.workoutplan.PlanClasses.Exercises.Upper.Pull.Pullups;
 
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
-import org.example.workoutplan.PlanClasses.Muscles.Muscle;
+import org.example.workoutplan.PlanClasses.Muscles.MuscleInt;
 import org.example.workoutplan.PlanClasses.Muscles.Brachialis;
 import org.example.workoutplan.PlanClasses.Muscles.Brachioradialis;
 import org.example.workoutplan.PlanClasses.Muscles.Lats;
@@ -10,7 +10,7 @@ import java.util.List;
 
 public class Pullups implements Exercise {
     @Override
-    public List<Muscle> getSecondaryTargets() {
+    public List<MuscleInt> getSecondaryTargets() {
         return List.of(Brachialis.get(), Brachioradialis.get());
     }
 
@@ -25,7 +25,7 @@ public class Pullups implements Exercise {
     }
 
     @Override
-    public List<Muscle> getPrimaryTargets() {
+    public List<MuscleInt> getPrimaryTargets() {
         return List.of(Lats.get());
     }
 }

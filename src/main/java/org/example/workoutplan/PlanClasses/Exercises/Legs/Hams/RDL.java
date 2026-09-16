@@ -1,7 +1,7 @@
 package org.example.workoutplan.PlanClasses.Exercises.Legs.Hams;
 
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
-import org.example.workoutplan.PlanClasses.Muscles.Muscle;
+import org.example.workoutplan.PlanClasses.Muscles.MuscleInt;
 import org.example.workoutplan.PlanClasses.Muscles.Glutes;
 import org.example.workoutplan.PlanClasses.Muscles.Hams;
 import org.example.workoutplan.PlanClasses.Muscles.LowerBack;
@@ -10,7 +10,7 @@ import java.util.List;
 
 public class RDL implements Exercise {
     @Override
-    public List<Muscle> getSecondaryTargets() {
+    public List<MuscleInt> getSecondaryTargets() {
         return List.of(LowerBack.get(), Glutes.get());
     }
 
@@ -25,7 +25,7 @@ public class RDL implements Exercise {
     }
 
     @Override
-    public List<Muscle> getPrimaryTargets() {
+    public List<MuscleInt> getPrimaryTargets() {
         return List.of(Hams.get());
     }
 }

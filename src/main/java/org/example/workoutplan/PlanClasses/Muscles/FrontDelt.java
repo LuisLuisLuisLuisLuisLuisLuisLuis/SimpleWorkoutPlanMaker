@@ -1,6 +1,6 @@
 package org.example.workoutplan.PlanClasses.Muscles;
 
-public class FrontDelt implements Muscle {
+public class FrontDelt implements MuscleInt {
 
     private FrontDelt() {}
 

@@ -1,10 +1,9 @@
 package org.example.workoutplan;
 
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
-import org.example.workoutplan.PlanClasses.Exercises.Upper.Abs.LegRaise;
-import org.example.workoutplan.PlanClasses.Exercises.Upper.Pull.Arms.DBCurl;
 import org.example.workoutplan.PlanClasses.Muscles.Biceps;
 import org.example.workoutplan.PlanClasses.Muscles.Muscle;
+import org.example.workoutplan.PlanClasses.Muscles.MuscleInt;
 import org.example.workoutplan.PlanClasses.PlanLevels.*;
 import org.example.workoutplan.PlanClasses.Techniques.StraightSet;
 import org.example.workoutplan.PlanClasses.WaysOfProgress.Progress;
@@ -15,7 +14,6 @@ import org.slf4j.LoggerFactory;
 import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 import java.util.logging.Logger;
-import java.util.stream.Collectors;
 
 public class MockPlans {
 
@@ -25,14 +23,12 @@ public class MockPlans {
 
     private Mesocycle mesocycle = new Mesocycle();
 
-    public static final Exercise curl = new Exercise(List.of(), "Curl", "Desc", List.of(Biceps.get()));
-
     public static void initialize() {
         System.err.println("initialize");
         Microcycle microcycle = new Microcycle("ABC", "description");
         TrainingUnit trainingUnit_A = new TrainingUnit("A");
         TrainingDay push_A = new TrainingDay();
-        StraightSet pikePSU_A = new StraightSet(60, curl);
+        StraightSet pikePSU_A = new StraightSet(60, );
         pikePSU_A.getWorkingSets().add(new WorkingSet(12, 10, new Progress(1, ProgressUnit.REPS,1)));
 
 
@@ -64,7 +60,7 @@ public class MockPlans {
         for (Class<? extends Exercise> exerciseClass : classes) {
             try {
                 Exercise exercise = exerciseClass.getConstructor().newInstance();
-                for (Muscle muscle : exercise.getPrimaryTargets()) {
+                for (Muscle muscle : exercise.primaryTargets()) {
                     if (muscleToExercises.containsKey(muscle)) muscleToExercises.get(muscle).add(exercise);
                     else muscleToExercises.put(muscle, new ArrayList<>(List.of(exercise)));
                 }

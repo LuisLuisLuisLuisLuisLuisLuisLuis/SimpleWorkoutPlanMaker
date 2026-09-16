@@ -1,6 +1,6 @@
 package org.example.workoutplan.PlanClasses.Muscles;
 
-public class Brachioradialis implements Muscle {
+public class Brachioradialis implements MuscleInt {
 
     private Brachioradialis() {}
 

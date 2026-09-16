@@ -1,6 +1,6 @@
 package org.example.workoutplan.PlanClasses.Muscles;
 
-public class SideDelt implements Muscle {
+public class SideDelt implements MuscleInt {
     private SideDelt() {}
 
     private static final SideDelt instance = new SideDelt();

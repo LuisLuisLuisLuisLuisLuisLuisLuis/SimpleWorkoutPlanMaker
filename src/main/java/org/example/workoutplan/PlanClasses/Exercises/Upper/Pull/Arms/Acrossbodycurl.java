@@ -1,7 +1,7 @@
 package org.example.workoutplan.PlanClasses.Exercises.Upper.Pull.Arms;
 
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
-import org.example.workoutplan.PlanClasses.Muscles.Muscle;
+import org.example.workoutplan.PlanClasses.Muscles.MuscleInt;
 import org.example.workoutplan.PlanClasses.Muscles.Brachialis;
 import org.example.workoutplan.PlanClasses.Muscles.Brachioradialis;
 
@@ -9,7 +9,7 @@ import java.util.List;
 
 public class Acrossbodycurl implements Exercise {
     @Override
-    public List<Muscle> getSecondaryTargets() {
+    public List<MuscleInt> getSecondaryTargets() {
         return List.of();
     }
 
@@ -24,7 +24,7 @@ public class Acrossbodycurl implements Exercise {
     }
 
     @Override
-    public List<Muscle> getPrimaryTargets() {
+    public List<MuscleInt> getPrimaryTargets() {
         return List.of(Brachioradialis.get(), Brachialis.get());
     }
 }
