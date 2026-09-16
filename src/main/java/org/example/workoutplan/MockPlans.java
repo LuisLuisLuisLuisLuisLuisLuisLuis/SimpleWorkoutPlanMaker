@@ -1,6 +1,7 @@
 package org.example.workoutplan;
 
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
+import org.example.workoutplan.PlanClasses.Exercises.Exercises;
 import org.example.workoutplan.PlanClasses.Muscles.Biceps;
 import org.example.workoutplan.PlanClasses.Muscles.Muscle;
 import org.example.workoutplan.PlanClasses.Muscles.MuscleInt;
@@ -28,8 +29,8 @@ public class MockPlans {
         Microcycle microcycle = new Microcycle("ABC", "description");
         TrainingUnit trainingUnit_A = new TrainingUnit("A");
         TrainingDay push_A = new TrainingDay();
-        StraightSet pikePSU_A = new StraightSet(60, );
-        pikePSU_A.getWorkingSets().add(new WorkingSet(12, 10, new Progress(1, ProgressUnit.REPS,1)));
+        StraightSet pushups = new StraightSet(60, Exercises.Pushup_Pecs);
+        pushups.getWorkingSets().add(new WorkingSet(12, 10, new Progress(1, ProgressUnit.REPS,1)));
 
 
 
