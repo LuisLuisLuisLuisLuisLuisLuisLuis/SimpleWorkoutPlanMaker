@@ -1,18 +1,19 @@
 package org.example.workoutplan.PlanClasses.PlanLevels;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
 public class Mesocycle {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @JsonIgnore
     private Long id;
 
     public Mesocycle() {}
@@ -31,6 +32,7 @@ public class Mesocycle {
         this.name = name;
     }
 
+    @OneToMany
     private final List<Microcycle> microcycles = new ArrayList<>(4);
 
     public List<Microcycle> getMicrocycles() {

@@ -1,18 +1,59 @@
 package org.example.workoutplan.PlanClasses.Exercises;
 
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import org.example.workoutplan.PlanClasses.Muscles.Muscle;
 
+import java.util.ArrayList;
 import java.util.List;
 
+@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
 @Entity()
-public record Exercise (
-        String name,
-        String description,
-        List<Muscle> primaryTargets,
-        List<Muscle> secondaryTargets
-) {
+public class Exercise {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private static Long id;
+    @JsonIgnore
+    private Long id;
+
+    public Exercise() {}
+
+
+    public String name() {
+        return name;
+    }
+
+    public String description() {
+        return description;
+    }
+
+    public List<Muscle> primaryTargets() {
+        return primaryTargets;
+    }
+
+    public List<Muscle> secondaryTargets() {
+        return secondaryTargets;
+    }
+
+
+    private String name = "";
+
+    private String description = "";
+    @OneToMany
+    private List< Muscle> primaryTargets = new ArrayList<>();
+    @OneToMany
+    private List<Muscle> secondaryTargets = new ArrayList<>();
+
+
+    public Exercise (
+            String name,
+            String description,
+            List<Muscle> primaryTargets,
+            List<Muscle> secondaryTargets
+    ) {
+        this.name = name;
+        this.description = description;
+        this.primaryTargets.addAll(primaryTargets);
+        this.secondaryTargets.addAll(secondaryTargets);
+    }
 }

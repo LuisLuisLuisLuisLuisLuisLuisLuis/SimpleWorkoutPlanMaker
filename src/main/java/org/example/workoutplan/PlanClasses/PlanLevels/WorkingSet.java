@@ -1,22 +1,25 @@
 package org.example.workoutplan.PlanClasses.PlanLevels;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 import org.example.workoutplan.PlanClasses.WaysOfProgress.Progress;
 
 @Entity
+@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
 public class WorkingSet {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @JsonIgnore
     private Long id;
 
     public WorkingSet() {}
 
-    private int reps = 0;
-    private int weight = 0;
     @ManyToOne
     private Progress progress;
+    private int reps = 0;
+    private int weight = 0;
 
     public WorkingSet(int reps, int weight, Progress Progress) {
         this.reps = reps;

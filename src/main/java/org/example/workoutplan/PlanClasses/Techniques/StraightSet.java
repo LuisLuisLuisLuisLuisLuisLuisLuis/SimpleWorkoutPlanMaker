@@ -1,5 +1,6 @@
 package org.example.workoutplan.PlanClasses.Techniques;
 
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import jakarta.persistence.*;
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
 import org.example.workoutplan.PlanClasses.PlanLevels.WorkingSet;
@@ -8,23 +9,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-public class StraightSet implements Technique{
+@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
+public class StraightSet extends Technique{
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    protected StraightSet() {}
-
-    @Override
-    public String getName() {
-        return "Straight set";
+    protected StraightSet() {
+        super.name = "Straight set";
+        super.description = "Sets performed with equal rest in between.";
     }
 
-    @Override
-    public String getDescription() {
-        return "Sets performed with equal rest in between.";
-    }
 
     public int getRest() {
         return rest;
@@ -43,7 +35,7 @@ public class StraightSet implements Technique{
 
     @ManyToOne
     private Exercise exercise;
-
+    @OneToMany
     private final List<WorkingSet> workingSets = new ArrayList<>(3);
 
     public List<WorkingSet> getWorkingSets() {
@@ -51,6 +43,7 @@ public class StraightSet implements Technique{
     }
 
     public StraightSet(int rest, Exercise exercise){
+        this();
         this.exercise = exercise;
         this.rest = rest;
     }

@@ -1,5 +1,6 @@
 package org.example.workoutplan;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import org.example.workoutplan.DB.DBService;
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
 import org.example.workoutplan.PlanClasses.Exercises.Exercises;
@@ -26,11 +27,15 @@ public class Controller {
 
     @GetMapping("/api/test")
     public String getFavEx() {
-        List<Exercise> all = dbService.getExerciseRepository().findAll();
-        String AD_String = Util.ObjectMapper.writeValueAsString(Exercises.AD);
-        logger.log(Level.CONFIG, AD_String);
-        Exercise AD_Copy = Util.ObjectMapper.convertValue(AD_String, Exercise.class);
-        return AD_Copy.name() + " " + AD_Copy.description();
+        try {
+            String AD_String = Util.ObjectMapper.writeValueAsString(Exercises.AD);
+            System.err.println(AD_String);
+            Exercise AD_Copy = Util.ObjectMapper.readValue(AD_String, Exercise.class);
+            return AD_Copy.name() + " " + AD_Copy.description();
+        } catch(JsonProcessingException jsonProcessingException) {
+            System.err.println(jsonProcessingException.getMessage());
+            throw new RuntimeException();
+        }
     }
 
     private final DBService dbService;

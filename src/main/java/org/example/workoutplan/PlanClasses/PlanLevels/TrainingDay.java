@@ -1,19 +1,21 @@
 package org.example.workoutplan.PlanClasses.PlanLevels;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import jakarta.persistence.*;
 import org.example.workoutplan.PlanClasses.Techniques.Technique;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
 public class TrainingDay {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @JsonIgnore
     private Long id;
 
     protected TrainingDay() {}
@@ -27,7 +29,7 @@ public class TrainingDay {
     public List<Technique> getWork() {
         return work;
     }
-
+    @OneToMany
     private final List<Technique> work = new ArrayList<>(5);
 
     public String getName() {

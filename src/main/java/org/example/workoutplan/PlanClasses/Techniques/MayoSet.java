@@ -1,29 +1,19 @@
 package org.example.workoutplan.PlanClasses.Techniques;
 
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import jakarta.persistence.*;
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
 import org.example.workoutplan.PlanClasses.PlanLevels.WorkingSet;
 
 @Entity
-public class MayoSet implements Technique{
+@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
+public class MayoSet extends Technique{
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    public MayoSet() {}
-
-    @Override
-    public String getName() {
-        return "Mayo set";
-    }
-
-    @Override
-    public String getDescription() {
-        return "Perform 1 regular set. Rest " + initialRest + " seconds. Then perform " + multiplier +
+    protected MayoSet() {
+        super.name = "Mayo set";
+        super.description = "Perform 1 regular set. Rest " + initialRest + " seconds. Then perform " + multiplier +
                 " times as many reps as you performed in the first set, resting for " + rest + " seconds each time you reach failure.";
     }
-
 
     private int initialRest = 10;
 
@@ -76,6 +66,7 @@ public class MayoSet implements Technique{
     }
 
     public MayoSet(Exercise exercise, int rest, int initialRest, int multiplier, WorkingSet initialSet) {
+        this();
         this.exercise = exercise;
         this.rest = rest;
         this.initialRest = initialRest;
