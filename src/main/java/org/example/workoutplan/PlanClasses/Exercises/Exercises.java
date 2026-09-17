@@ -9,9 +9,8 @@ public final class Exercises {
     public static final Exercise AD = new Exercise("Angels and Devils", "Perform snow angels but lying on your belly instead. Let the hands touch at the top and also behind your back.", List.of(Muscles.RotatorCuff, Muscles.LowerTraps), List.of());
     public static final Exercise Acrossbodycurl = new Exercise("DB across body curls", "Stand with a pair of dumbbells in your hand. Touch the dumbbell to your upper chest on the opposite side. One rep is left + right side.", List.of(Muscles.Brachioradialis, Muscles.Brachialis), List.of());
     public static final Exercise BBRow = new Exercise("Bent over barbell rows", "Bend over as far as is comfortable for the exercise. Row with a barbell, keeping your back straight.", List.of(Muscles.Lats, Muscles.UpperBack_exclLats), List.of(Muscles.LowerBack, Muscles.RearDelt, Muscles.Brachialis, Muscles.Brachioradialis));
-    //TODO: name
-    public static final Exercise BW_CalveRaise = new Exercise("", "Stand on the edge of a stair or something similar. Stand on the ball of your feet so that your heels can drop down. Drop down your heels slowly. Pause at the bottom, then come back up. You don't need to come up so much that you stand on your toes. Lifting to a neutral position suffices.", List.of(), List.of());
-    public static final Exercise BW_CalveRaise_unilat = new Exercise("Bodyweight calve raises, unilateral", "Perform bodyweight calve raises but standing on one leg.", List.of(Muscles.Calves), List.of());
+    public static final Exercise CalveRaise = new Exercise("Calve raise", "Stand on the edge of a stair or something similar. Stand on the ball of your feet so that your heels can drop down. Drop down your heels slowly. Pause at the bottom, then come back up. You don't need to come up so much that you stand on your toes. Lifting to a neutral position suffices.", List.of(Muscles.Calves), List.of());
+    public static final Exercise CalveRaise_unilat = new Exercise("Calve raises, unilateral", "Perform calve raises but standing on one leg.", List.of(Muscles.Calves), List.of());
     public static final Exercise BW_Fly = new Exercise("Bodyweight Fly", "Hang rings from a bar. Hold them as if you were to do pushpus on them but instead, move your arms like you do in dumbbell flys.", List.of(Muscles.Pecs), List.of(Muscles.FrontDelt));
     public static final Exercise BWRow = new Exercise("Bodyweight rows", "Keeping your feet on the ground and your body in a straight line throughout, pull yourself to a bar, aiming to touch it with your chest, although touching is not needed.", List.of(Muscles.Lats, Muscles.UpperBack_exclLats), List.of(Muscles.Brachioradialis, Muscles.Brachialis, Muscles.RearDelt));
     public static final Exercise BWTricEx = new Exercise("BW Triceps extensions", "Find a low bar. Perform skullcrushers with your bodyweight, but lower down so that the bar clears your head, stretching the triceps more.", List.of(Muscles.Triceps), List.of());
@@ -31,4 +30,30 @@ public final class Exercises {
     public static final Exercise Squat = new Exercise("Squat", "Squat. Watch technique guide for more information.", List.of(Muscles.Quads), List.of(Muscles.Glutes));
     public static final Exercise VW = new Exercise("Vs and Ws", "V: Bend at the hips until your upper body is almost parallel to the ground. Let your arms hang down. Then, lift your arms in front of you as high as you can while keeping them straight. Your upper body and arms should form a 'Y' shape at the top. Don't shrug your shoulders up but keep them down and back.\nW: Bend at the hips until your upper body is almost parallel to the ground. Let your arms hang down. Then, lift your hands and arms up to form a 'W' shape with your head and hands until your hands are at the height of your head. At the top, your elbows should have a 90 degree bend and your palms should face your head.\nFirst, perform a set of Vs, then perform a set of Ws.", List.of(Muscles.RotatorCuff, Muscles.LowerTraps), List.of(Muscles.LowerBack));
 
+    public static final List<Exercise> allExercises = List.of(
+            LegRaise,
+            AD,
+            Acrossbodycurl,
+            BBRow,
+            CalveRaise,
+            CalveRaise_unilat,
+            BW_Fly,
+            BWRow,
+            BWTricEx,
+            DBCurl,
+            DB_UprightRow,
+            Deadlift,
+            DiamondPSU,
+            Fly,
+            Fly_Upper,
+            Pullups,
+            PseudoplPSU,
+            Pushup_Pecs,
+            RDL,
+            RvGluteLunge,
+            RvLunge,
+            RvSprinter,
+            Squat,
+            VW
+    );
 }

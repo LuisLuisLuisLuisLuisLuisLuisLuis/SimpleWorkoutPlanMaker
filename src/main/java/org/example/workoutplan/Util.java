@@ -1,5 +1,7 @@
 package org.example.workoutplan;
 
-public class Util {
+import tools.jackson.databind.ObjectMapper;
 
+public class Util {
+    public static final ObjectMapper ObjectMapper = new ObjectMapper();
 }

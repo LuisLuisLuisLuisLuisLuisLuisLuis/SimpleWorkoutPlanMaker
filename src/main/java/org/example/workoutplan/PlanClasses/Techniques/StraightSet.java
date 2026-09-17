@@ -1,12 +1,20 @@
 package org.example.workoutplan.PlanClasses.Techniques;
 
+import jakarta.persistence.*;
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
 import org.example.workoutplan.PlanClasses.PlanLevels.WorkingSet;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
 public class StraightSet implements Technique{
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    protected StraightSet() {}
 
     @Override
     public String getName() {
@@ -33,7 +41,8 @@ public class StraightSet implements Technique{
         return exercise;
     }
 
-    private final Exercise exercise;
+    @ManyToOne
+    private Exercise exercise;
 
     private final List<WorkingSet> workingSets = new ArrayList<>(3);
 

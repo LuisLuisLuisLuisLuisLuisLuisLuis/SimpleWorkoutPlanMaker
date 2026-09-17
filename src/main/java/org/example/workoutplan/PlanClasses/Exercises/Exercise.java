@@ -1,14 +1,11 @@
 package org.example.workoutplan.PlanClasses.Exercises;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import org.example.workoutplan.PlanClasses.Muscles.Muscle;
 
 import java.util.List;
 
-@Entity
+@Entity()
 public record Exercise (
         String name,
         String description,

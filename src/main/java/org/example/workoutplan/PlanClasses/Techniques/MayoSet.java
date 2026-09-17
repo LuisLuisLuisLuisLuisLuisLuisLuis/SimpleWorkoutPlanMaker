@@ -1,9 +1,17 @@
 package org.example.workoutplan.PlanClasses.Techniques;
 
+import jakarta.persistence.*;
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
 import org.example.workoutplan.PlanClasses.PlanLevels.WorkingSet;
 
+@Entity
 public class MayoSet implements Technique{
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    public MayoSet() {}
 
     @Override
     public String getName() {
@@ -15,6 +23,7 @@ public class MayoSet implements Technique{
         return "Perform 1 regular set. Rest " + initialRest + " seconds. Then perform " + multiplier +
                 " times as many reps as you performed in the first set, resting for " + rest + " seconds each time you reach failure.";
     }
+
 
     private int initialRest = 10;
 
@@ -46,13 +55,16 @@ public class MayoSet implements Technique{
 
     private int multiplier = 2;
 
-    private final Exercise exercise;
+    @ManyToOne
+    private Exercise exercise;
 
     public Exercise getExcercise() {
         return exercise;
     }
 
     /** The initial set, serving as factor for the multiplier.*/
+
+    @OneToOne
     private WorkingSet workingSet;
 
     public WorkingSet getWorkingSet() {

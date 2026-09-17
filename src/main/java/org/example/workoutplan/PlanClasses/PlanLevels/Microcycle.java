@@ -1,9 +1,22 @@
 package org.example.workoutplan.PlanClasses.PlanLevels;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
 public class Microcycle {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    protected Microcycle() {}
+
     public String getName() {
         return name;
     }
@@ -29,7 +42,7 @@ public class Microcycle {
         return trainingUnits;
     }
 
-    public Microcycle(String name, String description) {
-        this.name = name; this.description = description;
+    public Microcycle(String name) {
+        this.name = name;
     }
 }

@@ -1,5 +1,6 @@
 package org.example.workoutplan;
 
+import org.example.workoutplan.DB.DBService;
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
 import org.example.workoutplan.PlanClasses.Exercises.Exercises;
 import org.example.workoutplan.PlanClasses.Muscles.Biceps;
@@ -8,7 +9,6 @@ import org.example.workoutplan.PlanClasses.Muscles.MuscleInt;
 import org.example.workoutplan.PlanClasses.PlanLevels.*;
 import org.example.workoutplan.PlanClasses.Techniques.StraightSet;
 import org.example.workoutplan.PlanClasses.WaysOfProgress.Progress;
-import org.example.workoutplan.PlanClasses.WaysOfProgress.ProgressUnit;
 import org.reflections.Reflections;
 import org.slf4j.LoggerFactory;
 
@@ -26,20 +26,20 @@ public class MockPlans {
 
     public static void initialize() {
         System.err.println("initialize");
-        Microcycle microcycle = new Microcycle("ABC", "description");
-        TrainingUnit trainingUnit_A = new TrainingUnit("A");
-        TrainingDay push_A = new TrainingDay();
+        Microcycle microcycle = new Microcycle("Microcycle 1");
+        TrainingUnit trainingUnit_A = new TrainingUnit("Unit A");
+        TrainingDay push_A = new TrainingDay("Push A");
         StraightSet pushups = new StraightSet(60, Exercises.Pushup_Pecs);
-        pushups.getWorkingSets().add(new WorkingSet(12, 10, new Progress(1, ProgressUnit.REPS,1)));
+        pushups.getWorkingSets().add(new WorkingSet(12, 10, new Progress(1, Progress.ProgressUnit.REPS,1)));
 
 
 
-        Map<Muscle, Collection<Exercise>> legmusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Legs");
-        Map<Muscle, Collection<Exercise>> pushmusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Upper.Push");
-        Map<Muscle, Collection<Exercise>> pullmusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Upper.Pull");
-        Map<Muscle, Collection<Exercise>> correctivemusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Upper.Corrective");
-        Map<Muscle, Collection<Exercise>> flmusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Upper.StraightArm.FrontLever");
-        Map<Muscle, Collection<Exercise>> planchemusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Upper.StraightArm.Planche");
+//        Map<Muscle, Collection<Exercise>> legmusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Legs");
+//        Map<Muscle, Collection<Exercise>> pushmusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Upper.Push");
+//        Map<Muscle, Collection<Exercise>> pullmusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Upper.Pull");
+//        Map<Muscle, Collection<Exercise>> correctivemusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Upper.Corrective");
+//        Map<Muscle, Collection<Exercise>> flmusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Upper.StraightArm.FrontLever");
+//        Map<Muscle, Collection<Exercise>> planchemusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Upper.StraightArm.Planche");
 //        for (Muscle muscle : muscleToExercises.keySet()) System.err.println(muscle.getName() + ": " + muscleToExercises.get(muscle).stream().map(Exercise::getName).collect(Collectors.joining(", ")));
 
 
