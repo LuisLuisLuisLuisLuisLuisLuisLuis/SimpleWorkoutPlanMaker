@@ -22,7 +22,7 @@ public class TrainingUnit {
 
     protected TrainingUnit() {}
 
-    @OneToMany
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     private final List<TrainingDay> trainingDays = new ArrayList<>(4);
 
     private String name = "";

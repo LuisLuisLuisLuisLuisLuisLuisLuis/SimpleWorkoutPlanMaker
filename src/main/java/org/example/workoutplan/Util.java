@@ -1,6 +1,5 @@
 package org.example.workoutplan;
 
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class Util {

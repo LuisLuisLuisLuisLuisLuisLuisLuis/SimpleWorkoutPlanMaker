@@ -1,5 +1,7 @@
 package org.example.workoutplan.PlanClasses.Muscles;
 
+import java.util.List;
+
 public class Muscles {
     public static Muscle Biceps = new Muscle("Biceps");
     public static Muscle Brachialis = new Muscle("Brachialis");
@@ -25,4 +27,31 @@ public class Muscles {
     public static Muscle UpperAbs = new Muscle("UpperAbs");
     public static Muscle UpperBack_exclLats = new Muscle("UpperBack_exclLats");
     public static Muscle UpperChest = new Muscle("UpperChest");
+
+    public static List<Muscle> allMuscles = List.of(
+            Biceps,
+            Brachialis,
+            Brachioradialis,
+            Calves,
+            FrontDelt,
+            Glutes,
+            Hams,
+            Lats,
+            LowerAbs,
+            LowerBack,
+            LowerTraps,
+            Obliques,
+            Pecs,
+            Quads,
+            RearDelt,
+            Rhomboids,
+            RotatorCuff,
+            SerratusAnt,
+            SideDelt,
+            Traps,
+            Triceps,
+            UpperAbs,
+            UpperBack_exclLats,
+            UpperChest
+    );
 }

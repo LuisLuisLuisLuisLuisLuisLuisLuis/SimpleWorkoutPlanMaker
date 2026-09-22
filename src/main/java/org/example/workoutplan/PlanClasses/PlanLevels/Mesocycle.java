@@ -16,7 +16,7 @@ public class Mesocycle {
     @JsonIgnore
     private Long id;
 
-    public Mesocycle() {}
+    protected Mesocycle() {}
 
     public Mesocycle(String name) {
         this.name = name;
@@ -32,7 +32,7 @@ public class Mesocycle {
         this.name = name;
     }
 
-    @OneToMany
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     private final List<Microcycle> microcycles = new ArrayList<>(4);
 
     public List<Microcycle> getMicrocycles() {

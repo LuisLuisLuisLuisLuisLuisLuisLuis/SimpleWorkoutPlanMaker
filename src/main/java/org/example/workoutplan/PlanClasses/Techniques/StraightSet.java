@@ -3,7 +3,6 @@ package org.example.workoutplan.PlanClasses.Techniques;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import jakarta.persistence.*;
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
-import org.example.workoutplan.PlanClasses.PlanLevels.WorkingSet;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +34,7 @@ public class StraightSet extends Technique{
 
     @ManyToOne
     private Exercise exercise;
-    @OneToMany
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     private final List<WorkingSet> workingSets = new ArrayList<>(3);
 
     public List<WorkingSet> getWorkingSets() {

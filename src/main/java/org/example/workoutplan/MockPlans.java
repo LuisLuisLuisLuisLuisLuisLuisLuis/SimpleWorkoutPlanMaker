@@ -1,13 +1,13 @@
 package org.example.workoutplan;
 
-import org.example.workoutplan.DB.DBService;
+import org.example.workoutplan.DB.Services.ExerciseRepoService;
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
 import org.example.workoutplan.PlanClasses.Exercises.Exercises;
-import org.example.workoutplan.PlanClasses.Muscles.Biceps;
 import org.example.workoutplan.PlanClasses.Muscles.Muscle;
-import org.example.workoutplan.PlanClasses.Muscles.MuscleInt;
 import org.example.workoutplan.PlanClasses.PlanLevels.*;
+import org.example.workoutplan.PlanClasses.Techniques.MayoSet;
 import org.example.workoutplan.PlanClasses.Techniques.StraightSet;
+import org.example.workoutplan.PlanClasses.Techniques.WorkingSet;
 import org.example.workoutplan.PlanClasses.WaysOfProgress.Progress;
 import org.reflections.Reflections;
 import org.slf4j.LoggerFactory;
@@ -22,28 +22,43 @@ public class MockPlans {
 
     private static final org.slf4j.Logger log = LoggerFactory.getLogger(MockPlans.class);
 
-    private Mesocycle mesocycle = new Mesocycle();
+    private static final Mesocycle mesocycle = new Mesocycle("Test_meso");
 
-    public static void initialize() {
-        System.err.println("initialize");
+    public static Mesocycle getMesocycle() {return mesocycle;}
+
+    public static void makeMockPlan(ExerciseRepoService exerciseRepoService) {
+
         Microcycle microcycle = new Microcycle("Microcycle 1");
+
         TrainingUnit trainingUnit_A = new TrainingUnit("Unit A");
+
+        Exercise pushpus = exerciseRepoService.findByName(Exercises.Pushup_Pecs.name()).orElseThrow();
+        Exercise curls = exerciseRepoService.findByName(Exercises.DBCurl.name()).orElseThrow();
+
         TrainingDay push_A = new TrainingDay("Push A");
-        StraightSet pushups = new StraightSet(60, Exercises.Pushup_Pecs);
+        StraightSet pushups = new StraightSet(60, pushpus);
         pushups.getWorkingSets().add(new WorkingSet(12, 10, new Progress(1, Progress.ProgressUnit.REPS,1)));
+        push_A.getWork().add(pushups);
 
+        TrainingDay pullA = new TrainingDay("Pull A");
+        MayoSet mayoCurlsA = new MayoSet(curls, 10,10,2,new WorkingSet(20,7.5,new Progress(1,Progress.ProgressUnit.REPS,1)));
+        pullA.getWork().add(mayoCurlsA);
 
+        trainingUnit_A.getTrainingDays().add(push_A);
+        trainingUnit_A.getTrainingDays().add(pullA);
 
-//        Map<Muscle, Collection<Exercise>> legmusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Legs");
-//        Map<Muscle, Collection<Exercise>> pushmusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Upper.Push");
-//        Map<Muscle, Collection<Exercise>> pullmusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Upper.Pull");
-//        Map<Muscle, Collection<Exercise>> correctivemusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Upper.Corrective");
-//        Map<Muscle, Collection<Exercise>> flmusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Upper.StraightArm.FrontLever");
-//        Map<Muscle, Collection<Exercise>> planchemusclesToExercises = createrMuscleToExerciseMap("org.example.workoutplan.PlanClasses.Exercises.Upper.StraightArm.Planche");
-//        for (Muscle muscle : muscleToExercises.keySet()) System.err.println(muscle.getName() + ": " + muscleToExercises.get(muscle).stream().map(Exercise::getName).collect(Collectors.joining(", ")));
+        microcycle.getTrainingUnits().add(trainingUnit_A);
 
+        TrainingUnit trainingUnit_B = new TrainingUnit("Unit B");
+        TrainingDay push_B = new TrainingDay("Push B");
+        MayoSet pushups_mayo_b = new MayoSet(pushpus, 10, 10, 2, new WorkingSet(20, 0, new Progress(1, Progress.ProgressUnit.REPS, 1)));
+        push_B.getWork().add(pushups_mayo_b);
 
+        microcycle.getTrainingUnits().add(trainingUnit_B);
+        trainingUnit_B.getTrainingDays().add(push_B);
 
+        mesocycle.getMicrocycles().add(microcycle);
+        
     }
 
 

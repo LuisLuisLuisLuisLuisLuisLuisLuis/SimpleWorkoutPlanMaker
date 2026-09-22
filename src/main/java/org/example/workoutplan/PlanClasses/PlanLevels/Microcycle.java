@@ -37,7 +37,7 @@ public class Microcycle {
     private String name = "";
     private String description = "";
 
-    @OneToMany
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     private final List<TrainingUnit> trainingUnits = new ArrayList<>(3);
 
     public List<TrainingUnit> getTrainingUnits() {

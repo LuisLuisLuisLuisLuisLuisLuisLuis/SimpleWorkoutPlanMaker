@@ -3,7 +3,6 @@ package org.example.workoutplan.PlanClasses.Techniques;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import jakarta.persistence.*;
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
-import org.example.workoutplan.PlanClasses.PlanLevels.WorkingSet;
 
 @Entity
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
@@ -54,7 +53,7 @@ public class MayoSet extends Technique{
 
     /** The initial set, serving as factor for the multiplier.*/
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     private WorkingSet workingSet;
 
     public WorkingSet getWorkingSet() {

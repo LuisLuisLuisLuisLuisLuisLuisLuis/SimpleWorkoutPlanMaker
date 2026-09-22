@@ -29,7 +29,8 @@ public class TrainingDay {
     public List<Technique> getWork() {
         return work;
     }
-    @OneToMany
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     private final List<Technique> work = new ArrayList<>(5);
 
     public String getName() {

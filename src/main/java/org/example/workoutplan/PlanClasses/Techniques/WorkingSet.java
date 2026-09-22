@@ -1,4 +1,4 @@
-package org.example.workoutplan.PlanClasses.PlanLevels;
+package org.example.workoutplan.PlanClasses.Techniques;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -16,12 +16,12 @@ public class WorkingSet {
 
     public WorkingSet() {}
 
-    @ManyToOne
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     private Progress progress;
     private int reps = 0;
-    private int weight = 0;
+    private double weight = 0;
 
-    public WorkingSet(int reps, int weight, Progress Progress) {
+    public WorkingSet(int reps, double weight, Progress Progress) {
         this.reps = reps;
         this.weight = weight;
         this.progress = Progress;
@@ -31,7 +31,7 @@ public class WorkingSet {
         return reps;
     }
 
-    public int getWeight() {
+    public double getWeight() {
         return weight;
     }
 

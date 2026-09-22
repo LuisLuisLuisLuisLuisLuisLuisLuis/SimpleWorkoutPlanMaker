@@ -16,33 +16,30 @@ public class Exercise {
     @JsonIgnore
     private Long id;
 
-    public Exercise() {}
+    private String name = "";
+    @Column(length = 1200)
+    private String description = "";
+    @ManyToMany
+    private List< Muscle> primaryTargets = new ArrayList<>();
+    @ManyToMany
+    private List<Muscle> secondaryTargets = new ArrayList<>();
 
 
     public String name() {
         return name;
     }
-
     public String description() {
         return description;
     }
-
     public List<Muscle> primaryTargets() {
         return primaryTargets;
     }
-
     public List<Muscle> secondaryTargets() {
         return secondaryTargets;
     }
 
 
-    private String name = "";
-
-    private String description = "";
-    @OneToMany
-    private List< Muscle> primaryTargets = new ArrayList<>();
-    @OneToMany
-    private List<Muscle> secondaryTargets = new ArrayList<>();
+    public Exercise() {}
 
 
     public Exercise (
@@ -56,4 +53,5 @@ public class Exercise {
         this.primaryTargets.addAll(primaryTargets);
         this.secondaryTargets.addAll(secondaryTargets);
     }
+
 }
