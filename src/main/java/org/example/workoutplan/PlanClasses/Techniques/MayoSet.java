@@ -16,6 +16,38 @@ public class MayoSet extends Technique{
 
     private int initialRest = 10;
 
+    private int rest = 10;
+
+    private int multiplier = 2;
+
+    @ManyToOne
+    private Exercise exercise;
+
+    public Exercise getExcercise() {
+        return exercise;
+    }
+
+    /** The initial set, serving as factor for the multiplier.*/
+
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    private WorkingSet workingSet;
+
+    public MayoSet(Exercise exercise, int rest, int initialRest, int multiplier, WorkingSet initialSet) {
+        this();
+        this.exercise = exercise;
+        this.rest = rest;
+        this.initialRest = initialRest;
+        this.multiplier = multiplier;
+    }
+
+    public WorkingSet getWorkingSet() {
+        return workingSet;
+    }
+
+    public void setWorkingSet(WorkingSet workingSet) {
+        this.workingSet = workingSet;
+    }
+
     public int getInitialRest() {
         return initialRest;
     }
@@ -37,38 +69,6 @@ public class MayoSet extends Technique{
     }
 
     public void setMultiplier(int multiplier) {
-        this.multiplier = multiplier;
-    }
-
-    private int rest = 10;
-
-    private int multiplier = 2;
-
-    @ManyToOne
-    private Exercise exercise;
-
-    public Exercise getExcercise() {
-        return exercise;
-    }
-
-    /** The initial set, serving as factor for the multiplier.*/
-
-    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
-    private WorkingSet workingSet;
-
-    public WorkingSet getWorkingSet() {
-        return workingSet;
-    }
-
-    public void setWorkingSet(WorkingSet workingSet) {
-        this.workingSet = workingSet;
-    }
-
-    public MayoSet(Exercise exercise, int rest, int initialRest, int multiplier, WorkingSet initialSet) {
-        this();
-        this.exercise = exercise;
-        this.rest = rest;
-        this.initialRest = initialRest;
         this.multiplier = multiplier;
     }
 }

@@ -1,6 +1,5 @@
 package org.example.workoutplan;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import org.example.workoutplan.DB.Services.ExerciseRepoService;
 import org.example.workoutplan.DB.Services.MesoRepoService;
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
@@ -58,8 +57,7 @@ public class Controller {
     }
 
     /**
-     * Return a mesocycle/microcycle/training unit/day from a mesocycle as JSON.
-     * Puts an error message in the JSON if an error occurs according to the format specified by {@link org.example.workoutplan.ErrorMessageFormatting#makeErrorMsgJSON(String)}
+     * Return a mesocycle/microcycle/training unit/day from a mesocycle as JSON. JSON formatting is handled by {@link APICommunication}.
      * @param mesoID ID of mesocycle
      * @param microN nth microcycle in the mesocycle
      * @param unitN nth training unit in the microcycle
@@ -71,38 +69,43 @@ public class Controller {
         try {
             Long id = Long.parseLong(mesoID);
             Optional<Mesocycle> mesocycleOptional = mesoRepoService.findByID(id);
-            if (mesocycleOptional.isEmpty()) return ErrorMessageFormatting.makeErrorMsgJSON("There is no mesocycle with ID=" + id);
-            if (microN == null) return Util.ObjectMapper.writeValueAsString(mesocycleOptional.get());
+            if (mesocycleOptional.isEmpty()) return APICommunication.makeAPIErrorResponse("There is no mesocycle with ID=" + id);
+            if (microN == null) return APICommunication.makeAPIResponse(mesocycleOptional.get());
 
             Mesocycle mesocycle = mesocycleOptional.get();
 
             Integer microInt = makeIntOrElseNull(microN);
-            if (microInt == null) return ErrorMessageFormatting.makeErrorMsgJSON("Error: microcycles must be identified by their number in the mesocycle. Given: " + microN);
-            if (microInt > mesocycle.getMicrocycles().size()) return ErrorMessageFormatting.makeErrorMsgJSON("Microcycle index out of bounds (" + mesocycle.getMicrocycles().size() + " microcycles). Given: " + microInt);
+            if (microInt == null) return APICommunication.makeAPIErrorResponse("Error: microcycles must be identified by their number in the mesocycle. Given: " + microN);
+            if (microInt > mesocycle.getMicrocycles().size()) return APICommunication.makeAPIErrorResponse("Microcycle index out of bounds (" + mesocycle.getMicrocycles().size() + " microcycles). Given: " + microInt);
             Microcycle microcycle = mesocycle.getMicrocycles().get(microInt -1);
-            if (unitN == null) return Util.ObjectMapper.writeValueAsString(microcycle);
+            if (unitN == null) return APICommunication.makeAPIResponse(microcycle);
 
 
             Integer trainingUnitInt = makeIntOrElseNull(unitN);
-            if (trainingUnitInt == null) return ErrorMessageFormatting.makeErrorMsgJSON("Training unit index must be an integer, given: " + unitN);
-            if (trainingUnitInt > microcycle.getTrainingUnits().size()) return ErrorMessageFormatting.makeErrorMsgJSON("Training unit index is out of bounds (" + microcycle.getTrainingUnits().size() + " training units). Given: " + trainingUnitInt);
+            if (trainingUnitInt == null) return APICommunication.makeAPIErrorResponse("Training unit index must be an integer, given: " + unitN);
+            if (trainingUnitInt > microcycle.getTrainingUnits().size()) return APICommunication.makeAPIErrorResponse("Training unit index is out of bounds (" + microcycle.getTrainingUnits().size() + " training units). Given: " + trainingUnitInt);
             TrainingUnit trainingUnit = microcycle.getTrainingUnits().get(trainingUnitInt - 1);
-            if (dayN == null) return Util.ObjectMapper.writeValueAsString(trainingUnit);
+            if (dayN == null) return APICommunication.makeAPIResponse(trainingUnit);
+
 
             Integer dayInt = makeIntOrElseNull(dayN);
-            if (dayInt == null) return ErrorMessageFormatting.makeErrorMsgJSON("Day index must be an integer, given: " + dayN);
-            if (dayInt > trainingUnit.getTrainingDays().size()) return ErrorMessageFormatting.makeErrorMsgJSON("Day index out of bounds (" + trainingUnit.getTrainingDays().size() + " days). Given: " + dayInt);
-            return Util.ObjectMapper.writeValueAsString(trainingUnit.getTrainingDays().get(dayInt - 1));
+            if (dayInt == null) return APICommunication.makeAPIErrorResponse("Day index must be an integer, given: " + dayN);
+            if (dayInt > trainingUnit.getTrainingDays().size()) return APICommunication.makeAPIErrorResponse("Day index out of bounds (" + trainingUnit.getTrainingDays().size() + " days). Given: " + dayInt);
+            return APICommunication.makeAPIResponse(trainingUnit.getTrainingDays().get(dayInt - 1));
         }
-        catch (NumberFormatException numberFormatException) {return ErrorMessageFormatting.makeErrorMsgJSON("Error: mesocycles must be identified by ID (number). Given: " + mesoID, numberFormatException);}
-        catch (JsonProcessingException jsonProcessingException) {return ErrorMessageFormatting.makeErrorMsgJSON("Error parsing data", jsonProcessingException);}
-
+        catch (NumberFormatException numberFormatException) {return APICommunication.makeAPIErrorResponse("Error: mesocycles must be identified by ID (number). Given: " + mesoID, numberFormatException);}
     }
 
     @GetMapping("/api/exercises/{name}")
-    public String getExercise(String name) {
-        try {return Util.ObjectMapper.writeValueAsString(exerciseRepoService.findByName(name).orElse(null));}
-        catch (JsonProcessingException e) {return ErrorMessageFormatting.makeErrorMsgJSON("Error parsing data", e);}
+    public String getExercise(@PathVariable String name) {
+        System.err.println("RUNNING WITH " + name);
+        Exercise exercise = exerciseRepoService.findByName(name).orElse(null);
+        if (exercise != null) return APICommunication.makeAPIResponse(exercise);
+        else {
+            String result = APICommunication.makeAPIErrorResponse("No exercise with name '" + name + "' exists. Try a different name.");
+            System.err.println("RETURNING "  + result);
+            return result;
+        }
     }
 
 //    @GetMapping("/api/saveExes")
