@@ -12,7 +12,6 @@ import jakarta.persistence.Id;
 public class Muscle {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @JsonIgnore
     private Long id;
 
     protected Muscle() {}

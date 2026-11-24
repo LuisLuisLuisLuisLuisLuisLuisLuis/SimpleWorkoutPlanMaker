@@ -10,6 +10,8 @@ import java.util.Optional;
 @Service
 public class MuscleRepoService {
 
+    public void save(Muscle muscle) {muscleRepository.save(muscle);}
+
     public Optional<Muscle> findByName(String name) {
         return muscleRepository.findByName(name);
     }

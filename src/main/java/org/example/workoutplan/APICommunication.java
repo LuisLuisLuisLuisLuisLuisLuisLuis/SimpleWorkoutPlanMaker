@@ -1,8 +1,14 @@
 package org.example.workoutplan;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import org.slf4j.LoggerFactory;
+
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class APICommunication {
+
+    private static final Logger logger = Logger.getLogger(APICommunication.class.getName());
 
     /**
      * @param state 0 -> OK. <br> 1 -> Error
@@ -56,7 +62,7 @@ public class APICommunication {
     public static String makeAPIResponse(Object data) {
         try {
             String result = Util.ObjectMapper.writeValueAsString(makeAPIFormat(data));
-            System.err.println("CREATED JSON: " + result);
+            logger.log(Level.INFO, "CREATED JSON: " + result);
             return result;
         } catch (JsonProcessingException jsonProcessingException) {
             return makeErrorMsgJSON("An unexpected error occurred.", jsonProcessingException);
@@ -72,7 +78,7 @@ public class APICommunication {
         return new APIFormat(
                 0,
                 data,
-                data.getClass().getSimpleName(),
+                data != null ? data.getClass().getSimpleName() : "null",
                 "",
                 "");
     }
@@ -89,7 +95,9 @@ public class APICommunication {
      */
     private static String makeErrorMsgJSON(String errMsgUser, String errMsgDev) {
         try {
-            return Util.ObjectMapper.writeValueAsString(new APIFormat(1,null,null,errMsgUser, errMsgDev));
+            String result = Util.ObjectMapper.writeValueAsString(new APIFormat(1,null,null,errMsgUser, errMsgDev));
+            logger.log(Level.INFO, "CREATED JSON: " + result);
+            return result;
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e.getOriginalMessage()); //shouldnt happen since the mapper only needs to transform strings and basic types.
         }

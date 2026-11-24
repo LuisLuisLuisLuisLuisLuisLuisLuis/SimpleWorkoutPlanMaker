@@ -1,28 +1,12 @@
-/**
- * An excercise performed for 1 set
- */
-export class Exercise {
+
+export interface Exercise {
     name: string;
     primaryTargets: Muscle[];
     secondaryTargets: Muscle[];
-
-    // public constructor(name: string, primaryTargets: Muscle[], secondaryTargets: Muscle[]) {
-    //     this.name = name;
-    //     this.primaryTargets = primaryTargets;
-    //     this.secondaryTargets = secondaryTargets;
-    // }
-    public constructor(arg: unknown) {
-        const props = arg as Record<any, any>
-        this.name = props.name;
-        this.primaryTargets = props.primaryTargets;
-        this.secondaryTargets = props.secondaryTargets;
-    }
-
 }
 
 export interface Progress {
     increment: number;
-    N: number;
     progressUnit: ProgressUnit;
 }
 
@@ -45,7 +29,7 @@ export interface TrainingDay {
 
 export interface TrainingUnit {
     name: string;
-    days: TrainingDay[];
+    trainingDays: TrainingDay[];
 }
 
 export interface Microcycle {
@@ -65,7 +49,7 @@ export interface Technique {
     description: string;
 }
 
-export interface MayoSet {
+export interface MayoSet extends Technique{
     initialRest: number;
     rest: number;
     multiplier: number;
@@ -74,9 +58,18 @@ export interface MayoSet {
 }
 
 export interface StraightSet extends Technique {
-    excercise: Exercise;
+    exercise: Exercise;
     rest: number;
     workingSets: WorkingSet[];
+}
+
+export interface SuperSet extends Technique {
+    exercises: Exercise[];
+    setMatrix: SetList[];
+}
+
+export interface SetList {
+    workingSets2: WorkingSet[];
 }
 
 export interface Muscle {

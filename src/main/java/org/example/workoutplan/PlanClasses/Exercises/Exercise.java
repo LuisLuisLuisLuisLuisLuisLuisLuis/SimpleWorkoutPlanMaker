@@ -1,7 +1,9 @@
 package org.example.workoutplan.PlanClasses.Exercises;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import org.example.workoutplan.PlanClasses.Muscles.Muscle;
 
@@ -13,16 +15,15 @@ import java.util.List;
 public class Exercise {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @JsonIgnore
     private Long id;
 
     private String name = "";
     @Column(length = 1200)
     private String description = "";
     @ManyToMany
-    private List< Muscle> primaryTargets = new ArrayList<>();
+    private final List< Muscle> primaryTargets = new ArrayList<>();
     @ManyToMany
-    private List<Muscle> secondaryTargets = new ArrayList<>();
+    private final List<Muscle> secondaryTargets = new ArrayList<>();
 
 
     public String name() {
@@ -38,16 +39,10 @@ public class Exercise {
         return secondaryTargets;
     }
 
+    protected Exercise() {}
 
-    public Exercise() {}
-
-
-    public Exercise (
-            String name,
-            String description,
-            List<Muscle> primaryTargets,
-            List<Muscle> secondaryTargets
-    ) {
+    @JsonCreator
+    public Exercise (@JsonProperty("name") String name, @JsonProperty("description") String description, @JsonProperty("primaryTargets") List<Muscle> primaryTargets, @JsonProperty("secondaryTargets") List<Muscle> secondaryTargets) {
         this.name = name;
         this.description = description;
         this.primaryTargets.addAll(primaryTargets);

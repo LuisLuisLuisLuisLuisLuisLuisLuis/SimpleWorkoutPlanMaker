@@ -2,18 +2,28 @@ package org.example.workoutplan;
 
 import org.example.workoutplan.DB.Services.ExerciseRepoService;
 import org.example.workoutplan.DB.Services.MesoRepoService;
+import org.example.workoutplan.DB.Services.MuscleRepoService;
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
+import org.example.workoutplan.PlanClasses.Exercises.Exercises;
+import org.example.workoutplan.PlanClasses.Muscles.Muscle;
+import org.example.workoutplan.PlanClasses.Muscles.Muscles;
 import org.example.workoutplan.PlanClasses.PlanLevels.Mesocycle;
 import org.example.workoutplan.PlanClasses.PlanLevels.Microcycle;
 import org.example.workoutplan.PlanClasses.PlanLevels.TrainingUnit;
+import org.example.workoutplan.PlanClasses.Techniques.MayoSet;
+import org.example.workoutplan.PlanClasses.Techniques.StraightSet;
+import org.example.workoutplan.PlanClasses.Techniques.SuperSet;
+import org.example.workoutplan.PlanClasses.Techniques.WorkingSet;
+import org.example.workoutplan.PlanClasses.WaysOfProgress.Progress;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Nullable;
+import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @RestController
@@ -33,6 +43,7 @@ public class Controller {
 
     private final MesoRepoService mesoRepoService;
     private final ExerciseRepoService exerciseRepoService;
+    private final MuscleRepoService muscleRepoService;
 
 
     @GetMapping("/api/hello")
@@ -98,32 +109,86 @@ public class Controller {
 
     @GetMapping("/api/exercises/{name}")
     public String getExercise(@PathVariable String name) {
-        System.err.println("RUNNING WITH " + name);
-        Exercise exercise = exerciseRepoService.findByName(name).orElse(null);
-        if (exercise != null) return APICommunication.makeAPIResponse(exercise);
-        else {
-            String result = APICommunication.makeAPIErrorResponse("No exercise with name '" + name + "' exists. Try a different name.");
-            System.err.println("RETURNING "  + result);
-            return result;
+        if (!Objects.equals(name, "list")) {
+            Exercise exercise = exerciseRepoService.findByName(name).orElse(null);
+            if (exercise != null) return APICommunication.makeAPIResponse(exercise);
+            else {
+                return APICommunication.makeAPIErrorResponse("No exercise with name '" + name + "' exists. Try a different name.");
+            }
+        } else {
+            return APICommunication.makeAPIResponse(exerciseRepoService.findAll());
         }
     }
 
-//    @GetMapping("/api/saveExes")
-//    public void saveExes() {
-//        for (Exercise exercise : Exercises.allExercises) {
-//            dbService.getExerciseRepository().save(exercise);
-//        }
-//    }
-//    @GetMapping("/api/saveMuscles")
-//    public void saveMuscles() {
-//        for (Muscle muscle : Muscles.allMuscles) dbService.getMuscleRepository().save(muscle);
-//    }
 
+    @GetMapping("/api/technique/{technique}")
+    public String getTechnique(@PathVariable String technique) {
+        return switch (technique) {
+            case "Straightset" -> APICommunication.makeAPIResponse(new StraightSet());
+            case "Mayoset" -> APICommunication.makeAPIResponse(new MayoSet());
+            case "Superset" -> APICommunication.makeAPIResponse(new SuperSet());
+            case "Workingset" -> APICommunication.makeAPIResponse(new WorkingSet());
+            case "list" -> APICommunication.makeAPIResponse(List.of(getTechnique("Straightset"), getTechnique("Mayoset"), getTechnique("Superset")));
+            default -> APICommunication.makeAPIErrorResponse("There is no technique called '" + technique + "'. Try one of Straightset, Mayoset, Superset or Workingset.");
+        };
+    }
+
+    @GetMapping("/api/progress/{progress}")
+    public String getProgress(@PathVariable String progress) {
+        return switch (progress) {
+            case "KILOS" -> APICommunication.makeAPIResponse(new Progress(1, Progress.ProgressUnit.KILOS));
+            case "REPS" -> APICommunication.makeAPIResponse(new Progress(1, Progress.ProgressUnit.REPS));
+            case "SECONDS" -> APICommunication.makeAPIResponse(new Progress(1, Progress.ProgressUnit.SECONDS));
+            default -> APICommunication.makeAPIErrorResponse("There is no progress called '" + progress + "'. Try one of KILOS, REPS, SECONDS.");
+        };
+    }
+
+    @GetMapping("/api/add_mock_plan")
+    public void addMockPlan() {
+        mesoRepoService.save(MockPlans.makeMockPlan(exerciseRepoService));
+    }
+
+    @GetMapping("/api/del_plan_name/{name}")
+    public void delPlanName(@PathVariable String name) {
+        Optional<Mesocycle> mesocycle = mesoRepoService.findByName(name);
+        if (mesocycle.isPresent()) {
+            logger.log(Level.INFO, "Deleting mesocycle " + mesocycle.get().getName());
+            mesoRepoService.delete(mesocycle.get());
+        }
+    }
+
+    @GetMapping("/api/del_plan_id/{id}")
+    public void delPlanID(@PathVariable String id) {
+        Optional<Mesocycle> mesocycle = mesoRepoService.findByID(Long.valueOf(id));
+        logger.log(Level.INFO, "meso with id=" + id + (mesocycle.isPresent() ? " exists" : " does not exist"));
+        if (mesocycle.isPresent()) {
+            logger.log(Level.INFO, "Deleting mesocycle " + mesocycle.get().getName());
+            mesoRepoService.delete(mesocycle.get());
+        }
+    }
+
+    @GetMapping("/api/listplans")
+    public String listPlanNames() {
+        return APICommunication.makeAPIResponse(mesoRepoService.findAll().stream().map((mesocycle -> mesocycle.getName() + ":" + mesocycle.getId())).toList());
+    }
+
+    @PutMapping("/api/savemeso/")
+    public void updateMeso(@RequestBody Mesocycle mesocycle) {
+        logger.log(Level.INFO, "Saving meso: " + APICommunication.makeAPIResponse(mesocycle));
+        mesoRepoService.save(mesocycle);
+    }
+
+    @GetMapping("/api/putMusclesAndExes")
+    public void saveExes() {
+        for (Muscle muscle : Muscles.allMuscles) muscleRepoService.save(muscle);
+        for (Exercise exercise : Exercises.allExercises) exerciseRepoService.save(exercise);
+    }
 
     @Autowired
-    public Controller(ExerciseRepoService exerciseRepoService, MesoRepoService mesoRepoService) {
+    public Controller(ExerciseRepoService exerciseRepoService, MesoRepoService mesoRepoService, MuscleRepoService muscleRepoService) {
         this.exerciseRepoService = exerciseRepoService;
         this.mesoRepoService = mesoRepoService;
+        this.muscleRepoService = muscleRepoService;
     }
 
 }

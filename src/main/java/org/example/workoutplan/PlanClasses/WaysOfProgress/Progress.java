@@ -13,16 +13,13 @@ public class Progress {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @JsonIgnore
     private Long id;
 
     private double increment;
-    private int N;
     private ProgressUnit progressUnit;
 
-    public Progress(double increment, ProgressUnit progressUnit, int n) {
+    public Progress(double increment, ProgressUnit progressUnit) {
         this.increment = increment;
-        this.N = n;
         this.progressUnit = progressUnit;
     }
 
@@ -30,10 +27,6 @@ public class Progress {
 
     public double getIncrement() {
         return increment;
-    }
-
-    public int getN() {
-        return N;
     }
 
     public ProgressUnit getProgressUnit() {

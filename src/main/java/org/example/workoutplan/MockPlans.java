@@ -22,26 +22,31 @@ public class MockPlans {
 
     private static final org.slf4j.Logger log = LoggerFactory.getLogger(MockPlans.class);
 
-    private static final Mesocycle mesocycle = new Mesocycle("Test_meso");
-
-    public static Mesocycle getMesocycle() {return mesocycle;}
-
-    public static void makeMockPlan(ExerciseRepoService exerciseRepoService) {
+    public static Mesocycle makeMockPlan(ExerciseRepoService exerciseRepoService) {
 
         Microcycle microcycle = new Microcycle("Microcycle 1");
 
         TrainingUnit trainingUnit_A = new TrainingUnit("Unit A");
 
         Exercise pushpus = exerciseRepoService.findByName(Exercises.Pushup_Pecs.name()).orElseThrow();
+        Exercise pseudoPsu = exerciseRepoService.findByName(Exercises.PseudoplPSU.name()).orElseThrow();
         Exercise curls = exerciseRepoService.findByName(Exercises.DBCurl.name()).orElseThrow();
 
         TrainingDay push_A = new TrainingDay("Push A");
+
         StraightSet pushups = new StraightSet(60, pushpus);
-        pushups.getWorkingSets().add(new WorkingSet(12, 10, new Progress(1, Progress.ProgressUnit.REPS,1)));
+        pushups.getWorkingSets().add(new WorkingSet(12, 10, new Progress(1, Progress.ProgressUnit.REPS)));
+
+        StraightSet pseudoPSU = new StraightSet(60, pseudoPsu);
+        pseudoPSU.getWorkingSets().add(new WorkingSet(6, 0, new Progress(1, Progress.ProgressUnit.KILOS)));
+
+        MayoSet tric = new MayoSet(exerciseRepoService.findByName(Exercises.BWTricEx.name()).orElseThrow(), 5, 5, 2, new WorkingSet(14, 10, new Progress(1, Progress.ProgressUnit.REPS)));
         push_A.getWork().add(pushups);
+        push_A.getWork().add(pseudoPSU);
+        push_A.getWork().add(tric);
 
         TrainingDay pullA = new TrainingDay("Pull A");
-        MayoSet mayoCurlsA = new MayoSet(curls, 10,10,2,new WorkingSet(20,7.5,new Progress(1,Progress.ProgressUnit.REPS,1)));
+        MayoSet mayoCurlsA = new MayoSet(curls, 10,10,2,new WorkingSet(20,7.5,new Progress(1,Progress.ProgressUnit.REPS)));
         pullA.getWork().add(mayoCurlsA);
 
         trainingUnit_A.getTrainingDays().add(push_A);
@@ -51,14 +56,15 @@ public class MockPlans {
 
         TrainingUnit trainingUnit_B = new TrainingUnit("Unit B");
         TrainingDay push_B = new TrainingDay("Push B");
-        MayoSet pushups_mayo_b = new MayoSet(pushpus, 10, 10, 2, new WorkingSet(20, 0, new Progress(1, Progress.ProgressUnit.REPS, 1)));
+        MayoSet pushups_mayo_b = new MayoSet(pushpus, 10, 10, 2, new WorkingSet(20, 0, new Progress(1, Progress.ProgressUnit.REPS)));
         push_B.getWork().add(pushups_mayo_b);
 
         microcycle.getTrainingUnits().add(trainingUnit_B);
         trainingUnit_B.getTrainingDays().add(push_B);
 
+        Mesocycle mesocycle = new Mesocycle("Test_meso_3");
         mesocycle.getMicrocycles().add(microcycle);
-        
+        return mesocycle;
     }
 
 

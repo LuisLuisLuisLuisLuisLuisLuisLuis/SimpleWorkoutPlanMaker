@@ -10,8 +10,8 @@ import java.util.logging.Logger;
 public class WorkoutPlanApplication {
 
     public static void main(String[] args) {
-        Logger logger = Logger.getLogger("");
-        logger.setLevel(Level.CONFIG);
+        Logger root = Logger.getLogger("");
+        root.setLevel(Level.CONFIG);
         SpringApplication.run(WorkoutPlanApplication.class, args);
     }
 

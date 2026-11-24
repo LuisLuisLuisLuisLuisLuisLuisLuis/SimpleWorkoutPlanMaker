@@ -9,16 +9,26 @@
   </head>
 
   <body>
+  <div id="indexRoot">
 
-  <div id="buttonMenu" class="centered">
-    <p id="dif" ></p>
-    <input id="mesoIDInput" type="text" placeholder="Mesocycle ID">
-    <button id="fetchMesoButton">Fetch</button>
-    <textarea id="jsonArea" type="text" placeholder="-">--</textarea>
+    <div id="contentRoot">
+      <div id="buttonMenu" class="centered">
+        <h1 id="heading" ></h1>
+        <input id="mesoIDInput" type="text" placeholder="Mesocycle ID">
+        <button id="fetchMesoButton">Fetch</button>
+        <textarea id="jsonArea" type="text" placeholder="-">--</textarea>
+      </div>
+
+      <div class="centered">
+        <table id="table">
+        </table>
+      </div>
+    </div>
+
+
+
   </div>
-
   <script type="module" src="./src/main.ts"></script>
-
   </body>
 
 </html>

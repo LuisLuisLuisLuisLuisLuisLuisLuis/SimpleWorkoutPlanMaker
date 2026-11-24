@@ -11,9 +11,11 @@ public class WorkingSet {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @JsonIgnore
     private Long id;
 
+    /**
+     * Constructor for the case when no weight or reps are specified.
+     */
     public WorkingSet() {}
 
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)

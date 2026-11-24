@@ -8,8 +8,10 @@ import org.example.workoutplan.PlanClasses.Exercises.Exercise;
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
 public class MayoSet extends Technique{
 
-    protected MayoSet() {
-        super.name = "Mayo set";
+    public static final String typeName = "Mayo set";
+
+    public MayoSet() {
+        super.name = typeName;
         super.description = "Perform 1 regular set. Rest " + initialRest + " seconds. Then perform " + multiplier +
                 " times as many reps as you performed in the first set, resting for " + rest + " seconds each time you reach failure.";
     }
@@ -30,7 +32,7 @@ public class MayoSet extends Technique{
     /** The initial set, serving as factor for the multiplier.*/
 
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
-    private WorkingSet workingSet;
+    private WorkingSet workingSet = new WorkingSet();
 
     public MayoSet(Exercise exercise, int rest, int initialRest, int multiplier, WorkingSet initialSet) {
         this();
@@ -38,6 +40,7 @@ public class MayoSet extends Technique{
         this.rest = rest;
         this.initialRest = initialRest;
         this.multiplier = multiplier;
+        this.workingSet = initialSet;
     }
 
     public WorkingSet getWorkingSet() {
