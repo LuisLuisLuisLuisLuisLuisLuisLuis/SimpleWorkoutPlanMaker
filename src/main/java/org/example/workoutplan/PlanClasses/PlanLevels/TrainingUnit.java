@@ -35,6 +35,9 @@ public class TrainingUnit {
         return name;
     }
 
+    public void addTrainingDay(TrainingDay trainingDay) {
+        this.trainingDays.add(trainingDay);
+    }
 
     public TrainingDay getTrainingDay(int n) {return this.trainingDays.get(n);}
 
