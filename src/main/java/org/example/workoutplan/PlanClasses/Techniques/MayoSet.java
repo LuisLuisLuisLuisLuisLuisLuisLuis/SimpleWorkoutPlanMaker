@@ -1,6 +1,8 @@
 package org.example.workoutplan.PlanClasses.Techniques;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
 
@@ -25,7 +27,7 @@ public class MayoSet extends Technique{
     @ManyToOne
     private Exercise exercise;
 
-    public Exercise getExcercise() {
+    public Exercise getExercise() {
         return exercise;
     }
 
@@ -34,7 +36,8 @@ public class MayoSet extends Technique{
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     private WorkingSet workingSet = new WorkingSet();
 
-    public MayoSet(Exercise exercise, int rest, int initialRest, int multiplier, WorkingSet initialSet) {
+    @JsonCreator
+    public MayoSet(@JsonProperty("exercise") Exercise exercise, @JsonProperty("rest") int rest, @JsonProperty("initialRest") int initialRest, @JsonProperty("multiplier") int multiplier, @JsonProperty("initialSet") WorkingSet initialSet) {
         this();
         this.exercise = exercise;
         this.rest = rest;

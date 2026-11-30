@@ -40,6 +40,7 @@ public class Microcycle {
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderColumn(name = "unitOrder")
+    @JoinColumn(name = "microcycle_id")
     private final List<TrainingUnit> trainingUnits = new ArrayList<>(3);
 
     public List<TrainingUnit> getTrainingUnits() {

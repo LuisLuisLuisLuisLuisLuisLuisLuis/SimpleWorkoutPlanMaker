@@ -7,6 +7,7 @@ import org.example.workoutplan.PlanClasses.Exercises.Exercise;
 import org.example.workoutplan.PlanClasses.Exercises.Exercises;
 import org.example.workoutplan.PlanClasses.Muscles.Muscle;
 import org.example.workoutplan.PlanClasses.Muscles.Muscles;
+import org.example.workoutplan.PlanClasses.PlanLevels.DTO.MesoDTO;
 import org.example.workoutplan.PlanClasses.PlanLevels.Mesocycle;
 import org.example.workoutplan.PlanClasses.PlanLevels.Microcycle;
 import org.example.workoutplan.PlanClasses.PlanLevels.TrainingUnit;
@@ -101,8 +102,8 @@ public class Controller {
 
             Integer dayInt = makeIntOrElseNull(dayN);
             if (dayInt == null) return APICommunication.makeAPIErrorResponse("Day index must be an integer, given: " + dayN);
-            if (dayInt > trainingUnit.getTrainingDays().size()) return APICommunication.makeAPIErrorResponse("Day index out of bounds (" + trainingUnit.getTrainingDays().size() + " days). Given: " + dayInt);
-            return APICommunication.makeAPIResponse(trainingUnit.getTrainingDays().get(dayInt - 1));
+            if (dayInt > trainingUnit.getNTrainingDays()) return APICommunication.makeAPIErrorResponse("Day index out of bounds (" + trainingUnit.getNTrainingDays() + " days). Given: " + dayInt);
+            return APICommunication.makeAPIResponse(trainingUnit.getTrainingDay(dayInt - 1));
         }
         catch (NumberFormatException numberFormatException) {return APICommunication.makeAPIErrorResponse("Error: mesocycles must be identified by ID (number). Given: " + mesoID, numberFormatException);}
     }

@@ -20,8 +20,9 @@ public class TrainingUnit {
 
     protected TrainingUnit() {}
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)//, mappedBy = "trainingUnit")
     @OrderColumn(name = "dayOrder")
+    @JoinColumn(name = "training_unit_id")
     private final List<TrainingDay> trainingDays = new ArrayList<>(4);
 
     private String name = "";
@@ -34,9 +35,10 @@ public class TrainingUnit {
         return name;
     }
 
-    public List<TrainingDay> getTrainingDays() {
-        return trainingDays;
-    }
+
+    public TrainingDay getTrainingDay(int n) {return this.trainingDays.get(n);}
+
+    public int getNTrainingDays() {return this.trainingDays.size();}
 
     public TrainingUnit(String name) {
         this.name = name;

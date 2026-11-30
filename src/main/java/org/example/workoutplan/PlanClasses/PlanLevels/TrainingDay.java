@@ -1,10 +1,6 @@
 package org.example.workoutplan.PlanClasses.PlanLevels;
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect;
-import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.annotation.*;
 import jakarta.persistence.*;
 import org.example.workoutplan.PlanClasses.Techniques.Technique;
 
@@ -21,24 +17,30 @@ public class TrainingDay {
 
     protected TrainingDay() {}
 
-    public TrainingDay(String name) {this.name = name;}
+    public TrainingDay(String name) {
+        this.name = name;
+    }
 
     @JsonCreator
     public TrainingDay(@JsonProperty("name") String name, @JsonProperty("work") List<Technique> work) {
         this.name = name;
-        this.work.addAll(work);
+        work.forEach(this::addWork);
     }
 
     private String name = "";
 
+    public void addWork(Technique technique) {
+        this.work.add(technique);
+    }
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true) //, mappedBy = "trainingDay"
+    @OrderColumn(name = "techniqueOrder")
+    @JoinColumn(name = "training_day_id")   //ordering mit unidirectional relationship
+    private final List<Technique> work = new ArrayList<>(5);
+
     public List<Technique> getWork() {
         return work;
     }
-
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @OrderColumn(name = "techniqueOrder")
-    private final List<Technique> work = new ArrayList<>(5);
-
     public String getName() {
         return name;
     }

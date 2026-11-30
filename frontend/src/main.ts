@@ -3,7 +3,7 @@ import './style.css'
 import type {APIFormat} from "./APICommunication.ts";
 import type {Exercise, Mesocycle, Microcycle, TrainingUnit} from "./PlanClasses.ts";
 import {makeMesoView} from "./pages/meso.ts";
-import {showDayView} from "./pages/day.tsx";
+import {showDayView} from "./pages/day.ts";
 import {MicroView} from "./pages/micro.ts";
 import {makePlanView} from "./pages/plan.ts";
 // import heroImg from './assets/hero.png'

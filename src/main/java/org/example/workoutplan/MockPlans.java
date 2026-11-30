@@ -34,33 +34,33 @@ public class MockPlans {
 
         TrainingDay push_A = new TrainingDay("Push A");
 
-        StraightSet pushups = new StraightSet(60, pushpus);
+        StraightSet pushups = new StraightSet(60, pushpus, push_A);
         pushups.getWorkingSets().add(new WorkingSet(12, 10, new Progress(1, Progress.ProgressUnit.REPS)));
 
-        StraightSet pseudoPSU = new StraightSet(60, pseudoPsu);
+        StraightSet pseudoPSU = new StraightSet(60, pseudoPsu, push_A);
         pseudoPSU.getWorkingSets().add(new WorkingSet(6, 0, new Progress(1, Progress.ProgressUnit.KILOS)));
 
         MayoSet tric = new MayoSet(exerciseRepoService.findByName(Exercises.BWTricEx.name()).orElseThrow(), 5, 5, 2, new WorkingSet(14, 10, new Progress(1, Progress.ProgressUnit.REPS)));
-        push_A.getWork().add(pushups);
-        push_A.getWork().add(pseudoPSU);
-        push_A.getWork().add(tric);
+        push_A.addWork(pushups);
+        push_A.addWork(pseudoPSU);
+        push_A.addWork(tric);
 
         TrainingDay pullA = new TrainingDay("Pull A");
         MayoSet mayoCurlsA = new MayoSet(curls, 10,10,2,new WorkingSet(20,7.5,new Progress(1,Progress.ProgressUnit.REPS)));
-        pullA.getWork().add(mayoCurlsA);
+        pullA.addWork(mayoCurlsA);
 
-        trainingUnit_A.getTrainingDays().add(push_A);
-        trainingUnit_A.getTrainingDays().add(pullA);
+        trainingUnit_A.addTrainingDay(push_A);
+        trainingUnit_A.addTrainingDay(pullA);
 
         microcycle.getTrainingUnits().add(trainingUnit_A);
 
         TrainingUnit trainingUnit_B = new TrainingUnit("Unit B");
         TrainingDay push_B = new TrainingDay("Push B");
         MayoSet pushups_mayo_b = new MayoSet(pushpus, 10, 10, 2, new WorkingSet(20, 0, new Progress(1, Progress.ProgressUnit.REPS)));
-        push_B.getWork().add(pushups_mayo_b);
+        push_B.addWork(pushups_mayo_b);
 
         microcycle.getTrainingUnits().add(trainingUnit_B);
-        trainingUnit_B.getTrainingDays().add(push_B);
+        trainingUnit_B.addTrainingDay(push_B);
 
         Mesocycle mesocycle = new Mesocycle("Test_meso_3");
         mesocycle.getMicrocycles().add(microcycle);

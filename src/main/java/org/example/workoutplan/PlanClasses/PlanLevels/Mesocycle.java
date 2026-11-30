@@ -56,6 +56,7 @@ public class Mesocycle {
 
     @OrderColumn(name = "microOrder")
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "mesocycle_id")
     private final List<Microcycle> microcycles = new ArrayList<>(4);
 
     public List<Microcycle> getMicrocycles() {

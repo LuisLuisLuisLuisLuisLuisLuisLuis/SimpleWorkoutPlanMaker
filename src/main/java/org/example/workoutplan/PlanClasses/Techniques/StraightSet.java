@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
+import org.example.workoutplan.PlanClasses.PlanLevels.TrainingDay;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,17 +41,18 @@ public class StraightSet extends Technique{
     private Exercise exercise;
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @OrderColumn(name = "setOrder")
+    @OrderColumn(name = "setOrder") //todo: might not work w/o mapped-by which might not be possible in this case -> reordering will throw -> remove and implement order via field.
     private final List<WorkingSet> workingSets = new ArrayList<>(3);
 
     public List<WorkingSet> getWorkingSets() {
         return workingSets;
     }
 
-    public StraightSet(int rest, Exercise exercise) {
+    public StraightSet(int rest, Exercise exercise, TrainingDay trainingDay) {
         this();
         this.rest = rest;
         this.exercise = exercise;
+//        this.trainingDay = trainingDay;
     }
 
     @JsonCreator

@@ -8,6 +8,7 @@ export function makePlanView(mesocycle: Mesocycle) {
     backBt.textContent = "< Back";
     saveBt.textContent = "💾 Save";
     root.style.paddingLeft = "15px";
+    root.style.paddingRight = "10px";
     root.style.paddingTop = "5px";
     saveBt.style.margin = "3px"
 

@@ -1,6 +1,6 @@
 import type {Microcycle, Technique, TrainingDay, TrainingUnit} from "../PlanClasses.ts";
-import {makeDayView} from "./day.tsx";
-import {makeListWithSwap} from "../Util.ts";
+import {makeDayView} from "./day.ts";
+import {findThingInTable, makeListWithSwap} from "../Util.ts";
 
 export class MicroView {
 
@@ -25,21 +25,11 @@ export class MicroView {
 
     buildTableFromTrainingUnits(trainingUnits: TrainingUnit[]) {
 
-        // const table = document.createElement("table");
         this.rootTable.classList.add("parent-table");
 
-        const thead = document.createElement("thead");
-        // const headerRow = document.createElement("tr");
+        this.rootTable.tHead = document.createElement("thead");
 
-        this.rootTable.tHead = thead;
-
-        trainingUnits.forEach(unit => {
-            this.addUnitHeader(unit);
-            // headerRow.appendChild(th);
-        });
-        // thead.appendChild(headerRow);
-
-        // table.appendChild(this.makeUnitHeader(trainingUnits));
+        trainingUnits.forEach(unit => this.addUnitHeader(unit));
 
         const tbody = document.createElement("tbody");
 
@@ -146,28 +136,28 @@ export class MicroView {
         const enableCellDrag = new EnableCellDragInTable(tbody, dragAllowedCells);
         enableCellDrag.setAfterDrag((coli: number, index_rowd: number, index_rowt: number) => {
             const unit = trainingUnits[coli];
-            // console.log(unit.trainingDays.map((unit) => unit.name));
-            // const dayd = unit.trainingDays[index_rowd];
-            // unit.trainingDays[index_rowd] = unit.trainingDays[index_rowt];
-            // unit.trainingDays[index_rowt] = dayd;
+            console.log(unit.trainingDays.map((unit) => unit.name));
+            const dayd = unit.trainingDays[index_rowd];
+            unit.trainingDays[index_rowd] = unit.trainingDays[index_rowt];
+            unit.trainingDays[index_rowt] = dayd;
             console.log(unit.trainingDays.map((unit) => unit.name));
 
-            const sorteddays = []
-            for (let i = 0; i < (index_rowd < index_rowt ? index_rowd : index_rowt); i++) {
-                sorteddays.push(unit.trainingDays[i]);
-            }
-            sorteddays.push((index_rowd < index_rowt ? unit.trainingDays[index_rowt] : unit.trainingDays[index_rowd]));
-
-            for (let i = (index_rowd < index_rowt ? index_rowd : index_rowt) +1; i < (index_rowd < index_rowt ? index_rowt : index_rowd); i++) {
-                sorteddays.push(unit.trainingDays[i]);
-            }
-            sorteddays.push((index_rowd < index_rowt ? unit.trainingDays[index_rowd] : unit.trainingDays[index_rowt]));
-
-            for (let i = (index_rowd < index_rowt ? index_rowt : index_rowd) +1; i < unit.trainingDays.length; i++) {
-                sorteddays.push(unit.trainingDays[i]);
-            }
-
-            unit.trainingDays = sorteddays;
+            // const sorteddays = []
+            // for (let i = 0; i < (index_rowd < index_rowt ? index_rowd : index_rowt); i++) {
+            //     sorteddays.push(unit.trainingDays[i]);
+            // }
+            // sorteddays.push((index_rowd < index_rowt ? unit.trainingDays[index_rowt] : unit.trainingDays[index_rowd]));
+            //
+            // for (let i = (index_rowd < index_rowt ? index_rowd : index_rowt) +1; i < (index_rowd < index_rowt ? index_rowt : index_rowd); i++) {
+            //     sorteddays.push(unit.trainingDays[i]);
+            // }
+            // sorteddays.push((index_rowd < index_rowt ? unit.trainingDays[index_rowd] : unit.trainingDays[index_rowt]));
+            //
+            // for (let i = (index_rowd < index_rowt ? index_rowt : index_rowd) +1; i < unit.trainingDays.length; i++) {
+            //     sorteddays.push(unit.trainingDays[i]);
+            // }
+            //
+            // unit.trainingDays = sorteddays;
 
             console.log(unit.trainingDays.map((unit) => unit.name));
         });
@@ -182,13 +172,19 @@ export class MicroView {
             return -1;
         }
 
-        const makeAddDayBt = (colIndex: number) => {
+        const makeAddDayBt = () => {
 
             const addDayBt = document.createElement("button");
             addDayBt.textContent = "Add Day";
             const addbtCell = document.createElement("td");
             addbtCell.appendChild(addDayBt);
             addBtRow.appendChild(addbtCell);
+
+            const colIndex = () => {
+                const n = findThingInTable(tbody, addDayBt);
+                if (n !== undefined) return n.coli;
+                throw new Error("Add day button has vanished")
+            }
 
             const enableDisableAddDayBts = (disabled: boolean) => {
                 for (let cell of addBtRow.cells) {
@@ -214,35 +210,35 @@ export class MicroView {
                 cancelBt.textContent = "Cancel";
 
                 cancelBt.addEventListener("click", () => {
-                    tbody.rows[freeCellIndex].cells[colIndex].replaceChildren();
+                    tbody.rows[freeCellIndex].cells[colIndex()].replaceChildren();
                     enableDisableAddDayBts(false);
                 });
 
                 nameInput.addEventListener("input", () => {
                     if (nameInput.value.trim() !== "") addBt.disabled = false;
-                    trainingUnits[colIndex].trainingDays.forEach((day2) => {if (day!==day2 && day2.name === nameInput.value.trim()) addBt.disabled = true;})
+                    trainingUnits[colIndex()].trainingDays.forEach((day2) => {if (day!==day2 && day2.name === nameInput.value.trim()) addBt.disabled = true;})
                 });
 
                 addBt.addEventListener("click", () => {
                     day.name = nameInput.value.trim();
-                    const newdaycell = addDayViewCell(day, trainingUnits[colIndex]);
-                    const newcells = makeListWithSwap(tbody.rows[freeCellIndex].cells, newdaycell, colIndex);
+                    const newdaycell = addDayViewCell(day, trainingUnits[colIndex()]);
+                    const newcells = makeListWithSwap(tbody.rows[freeCellIndex].cells, newdaycell, colIndex());
                     tbody.rows[freeCellIndex].replaceChildren();
                     newcells.forEach((cell) => tbody.rows[freeCellIndex].appendChild(cell));
 
-                    trainingUnits[colIndex].trainingDays.push(day);
+                    trainingUnits[colIndex()].trainingDays.push(day);
                     enableDisableAddDayBts(false);
 
-                    tbody.rows[freeCellIndex].cells[colIndex].draggable = true
-                    dragAllowedCells.add(tbody.rows[freeCellIndex].cells[colIndex])
+                    tbody.rows[freeCellIndex].cells[colIndex()].draggable = true
+                    dragAllowedCells.add(tbody.rows[freeCellIndex].cells[colIndex()])
                     enableCellDrag.updateAllowed(dragAllowedCells);
                 });
 
                 let freeCellIndex = -1;
                 // look if there's a free cell
-                if (addBtRowIndex() > 0 && tbody.rows[addBtRowIndex()-1].cells[colIndex].children.length === 0) {
+                if (addBtRowIndex() > 0 && tbody.rows[addBtRowIndex()-1].cells[colIndex()].children.length === 0) {
                     freeCellIndex = addBtRowIndex()-1;
-                    while (freeCellIndex > 0 && tbody.rows[freeCellIndex-1].cells[colIndex].children.length === 0) {
+                    while (freeCellIndex > 0 && tbody.rows[freeCellIndex-1].cells[colIndex()].children.length === 0) {
                         freeCellIndex--;
                     }
                 }
@@ -257,13 +253,13 @@ export class MicroView {
                     freeCellIndex = addBtRowIndex()-1;
                 }
                 // fill existing cell
-                tbody.rows[freeCellIndex].cells[colIndex].replaceChildren(nameInput, addBt, cancelBt);
+                tbody.rows[freeCellIndex].cells[colIndex()].replaceChildren(nameInput, addBt, cancelBt);
 
             });
         }
 
         for (let colIndex = 0; colIndex < trainingUnits.length; colIndex++) {
-            makeAddDayBt(colIndex);
+            makeAddDayBt();
         }
 
         //add AddUnit bt
@@ -298,7 +294,7 @@ export class MicroView {
                 row.appendChild(document.createElement("td"));
             }
             console.log(trainingUnits.length + " + " + this.microcycle.trainingUnits.length)
-            makeAddDayBt(trainingUnits.length-1);
+            makeAddDayBt();
         });
 
         this.rootTable.appendChild(tbody);
@@ -322,7 +318,7 @@ export class MicroView {
             nameinput.addEventListener("input", ()=> {
                 const name = nameinput.value.trim();
                 acceptBt.disabled = (name === "" || name === "New Unit");
-                this.microcycle.trainingUnits.forEach((unit2) => {if (unit2.name === name) acceptBt.disabled = true;})
+                this.microcycle.trainingUnits.forEach((unit2) => {if (unit2 !== unit && unit2.name === name) acceptBt.disabled = true;})
             });
 
             acceptBt.textContent = "Done";
@@ -347,6 +343,21 @@ export class MicroView {
 
                 //then remove the data
                 this.microcycle.trainingUnits.splice(index, 1);
+
+                //remove empty rows
+                const rowsToRemove= []
+                for (let row of this.rootTable.rows) {
+                    let empty = true;
+                    for (let cell of row.cells) {
+                        if (cell.children.length !== 0) {
+                            empty = false;
+                        }
+                        console.log(cell)
+                        console.log(empty)
+                    }
+                    if (empty) rowsToRemove.push(row);
+                }
+                rowsToRemove.forEach(row => row.remove());
             }
         });
         th.textContent = unit.name + " ";
@@ -365,8 +376,6 @@ export class MicroView {
         }
         newrowd.push(target);
         newrowt.push(dragged);
-
-        console.log("rowd: " + rowd)
 
         for (let i = index+1; i < rowd.cells.length; i++) {
             newrowd.push(rowd.cells[i]);

@@ -43,6 +43,13 @@ export function makeDayView(day: TrainingDay):HTMLTableElement {
     table.caption = caption;
 
     const enableDragInTable = new EnableDragInTable(table);
+    enableDragInTable.setAfterDrag((index_d, index_t) => {
+        if (index_d > day.work.length || index_t > day.work.length) return;
+        const technique_d = day.work[index_d];
+        day.work[index_d] = day.work[index_t];
+        day.work[index_t] = technique_d;
+        console.log(day.work);
+    })
 
     for (const technique of day.work) {
         const row = techToRow(day, technique, table, enableDragInTable);
@@ -627,9 +634,19 @@ class EnableDragInTable {
     private allowedChildren: HTMLTableRowElement[] = [];
 
     update() {
-        // this.allowedChildren = [];
+        this.allowedChildren = [];
         for (let child of this.table.rows) this.allowedChildren.push(child);  //the item may only be dragged to those rows
     }
+
+    /**
+     *
+     * @param v function accepting a number (column index of dragged cell)
+     */
+    setAfterDrag(v: (index_d: number, index_t: number) => void) {
+        this.afterDrag = v;
+    }
+
+    private afterDrag = (index_d: number, index_t: number) => {}
 
     constructor(table: HTMLTableElement) {
         this.table = table;
@@ -671,10 +688,18 @@ class EnableDragInTable {
             const rect = target.getBoundingClientRect();
             const middle = rect.top + rect.height / 2;
 
+            let index_d = -1, index_t = -1;
+            for (let i = 0; i < table.rows.length; i++) {//def assigns both variables bcuz rn allowedchildren = table.rows. HOWEVER, there might be rows representing unadded exercises
+                if (table.rows[i] === draggedItem) index_d = i;
+                else if (table.rows[i] === target) index_t = i;
+            }
+
             if (event.clientY < middle) {
                 target.before(draggedItem);
+                if (index_d > index_t) this.afterDrag(index_d, index_t);    //only call if there's been a swap
             } else {
                 target.after(draggedItem);
+                if (index_d < index_t) this.afterDrag(index_d, index_t)
             }
         });
     }

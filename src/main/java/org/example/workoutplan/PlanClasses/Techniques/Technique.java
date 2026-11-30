@@ -1,14 +1,9 @@
 package org.example.workoutplan.PlanClasses.Techniques;
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.annotation.*;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import org.example.workoutplan.PlanClasses.PlanLevels.TrainingDay;
 
 @Entity
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
@@ -34,5 +29,5 @@ public abstract class Technique {
     protected Technique() {}
 
     public String getName() {return name;};
-    public String getDescription() {return description;};
+    public String getDescription() {return description;}
 }
