@@ -681,7 +681,7 @@ class EnableDragInTable {
 
             const target = (event.target as HTMLElement).closest("tr");
 
-            if (!target || target === draggedItem || this.allowedChildren.indexOf(target) === -1) {
+            if (!target || target === draggedItem || this.allowedChildren.indexOf(target) === -1 || this.allowedChildren.indexOf(draggedItem) === -1) {
                 return;
             }
 

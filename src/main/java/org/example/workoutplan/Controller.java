@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.logging.Level;
@@ -170,10 +171,10 @@ public class Controller {
 
     @GetMapping("/api/listplans")
     public String listPlanNames() {
-        return APICommunication.makeAPIResponse(mesoRepoService.findAll().stream().map((mesocycle -> mesocycle.getName() + ":" + mesocycle.getId())).toList());
+        return APICommunication.makeAPIResponse(mesoRepoService.findAll().stream().map((mesocycle -> Map.of("name", mesocycle.getName(), "id", mesocycle.getId()))).toList());
     }
 
-    @PutMapping("/api/savemeso/")
+    @PutMapping("/api/savemeso")
     public void updateMeso(@RequestBody Mesocycle mesocycle) {
         logger.log(Level.INFO, "Saving meso: " + APICommunication.makeAPIResponse(mesocycle));
         mesoRepoService.save(mesocycle);

@@ -1,26 +1,16 @@
 import './style.css'
-
 import type {APIFormat} from "./APICommunication.ts";
-import type {Exercise, Mesocycle, Microcycle, TrainingUnit} from "./PlanClasses.ts";
+import type {Exercise, Mesocycle, PlanList} from "./PlanClasses.ts";
 import {makeMesoView} from "./pages/meso.ts";
-import {showDayView} from "./pages/day.ts";
-import {MicroView} from "./pages/micro.ts";
-import {makePlanView} from "./pages/plan.ts";
-// import heroImg from './assets/hero.png'
-// import typescriptLogo from './assets/typescript.svg'
-// import viteLogo from './assets/vite.svg'
-// import { setupCounter } from './counter.ts'
-
-//
-// import type {APIFormat} from "../APICommunication.ts";
-// import type {Exercise, Mesocycle} from "../PlanClasses.ts";
-
 
 const path = window.location.pathname;
-let elements = path.split("/");
-if (elements[0] === "") {
-    elements = elements.slice(1, elements.length);
-}
+let elements = path.endsWith("/") ? path.slice(0, path.length-1).split("/") : path.split("/");
+console.log(path)
+console.log(path.slice(0, path.length-1))
+if (elements.length > 1) {
+    elements = elements.slice(1, elements.length);  //-> for example [plans, 1]
+} else elements = []
+console.log("e="+elements.length + elements)
 
 /*
 elements[x] -> ..
@@ -30,50 +20,136 @@ elements[x] -> ..
 3 -> unit number
 4 -> day number
  */
-if (elements.length > 0 && elements[0] === "plans") {
-    if (elements.length == 1) {
-        //TODO: plans overview
-    } else {
-        const apiResponsePromise = await fetch("/api" + window.location.pathname);
-        const apiResponse = await (apiResponsePromise).json() as APIFormat;
-
-        if (elements.length === 2) {
-            document.getElementById("indexRoot")!.replaceChildren(makePlanView(apiResponse.data as Mesocycle));
-        } else if (elements.length === 3) {
-            const microview = new MicroView(apiResponse.data as Microcycle);
-            document.getElementById("indexRoot")!.replaceChildren(microview.getMicroView());
-        } else if (elements.length === 4) {
-            // unit overview
-            // document.getElementById("indexRoot")!.appendChild(makeUnitView(apiResponse.data as TrainingUnit));
-        } else if (elements.length === 5) {
-            // TODO: day overview
-            showDayView(apiResponse);
-        } else {
-            //TODO: erroneous URL
-        }
-    }
 
 
+function makeBackBt() {
+    const backBt = document.createElement("button");
+    backBt.textContent = "< Back";
+    return backBt;
 }
 
+function makeRoot() {
+    const root = document.createElement("div");
+    root.style.paddingLeft = "15px";
+    root.style.paddingRight = "10px";
+    root.style.paddingTop = "5px";
+    return root;
+}
 
-(document.getElementById("heading")! as HTMLHeadingElement).textContent = elements.join(",")
+function makePlanView(mesocycle: Mesocycle) {
 
+    const backBt = makeBackBt()
+    const saveBt = document.createElement("button");
+    saveBt.textContent = "💾 Save";
+    saveBt.style.margin = "3px"
 
-const fetchMesoButton = document.getElementById("fetchMesoButton")! as HTMLButtonElement;
-const mesoIDInput = document.getElementById("mesoIDInput")! as HTMLInputElement;
-const jsonField = document.getElementById("jsonArea")! as HTMLTextAreaElement;
+    const root = makeRoot();
+    root.append(backBt, saveBt, makeMesoView(mesocycle));
 
-fetchMesoButton.addEventListener("click", async () => {
-    const mesoResponse = await fetch(mesoIDInput.value);
-    try {
-        const result = await mesoResponse.json() as APIFormat;
-        if (result.state == 0) {
-            if (result.dataType == "Exercise") jsonField.value = (result.data as Exercise).primaryTargets[0].name;
-            else if (result.dataType == "Mesocycle") jsonField.value = (result.data as Mesocycle).name
-        } else jsonField.value = result.state + " | " + result.dataType + " | " + result.errMsgUser;
-    } catch (e) {
-        jsonField.value = await mesoResponse.text()
+    saveBt.addEventListener("click", async () => {
+        const response = await fetch(`/api/savemeso`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(mesocycle)
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+    });
+
+    backBt.addEventListener("click", () => window.location.pathname = "/plans");
+
+    document.getElementById("indexRoot")!.replaceChildren(root);
+}
+
+async function makePlansList() {
+    const root = makeRoot();
+    const caption = document.createElement("caption");
+    caption.textContent = "Your Plans:";
+    caption.style.textWrap = "nowrap";
+    caption.style.marginTop = "20px";
+    const apiResponsePromise = await fetch("/api/listplans");
+    const apiResponse = await (apiResponsePromise).json() as APIFormat;
+    if (apiResponse.state !== 0) {
+        doError("An unexpected error occurred:" + apiResponse.errMsgUser, apiResponse.errMsgDev);
+        return;
+    }
+    const listroot = document.createElement("ul");
+    root.append(caption, listroot);
+    const newplanBt = document.createElement("button");
+    newplanBt.style.marginBottom = "6px"
+    newplanBt.textContent = "New Plan";
+    newplanBt.addEventListener("click" ,() => {
+        window.location.pathname = "/plans/new";
+    });
+    listroot.append(newplanBt);
+    for (let nameAndId of apiResponse.data as PlanList[]) {
+        const mesoLi = document.createElement("li");
+        const viewBt = document.createElement("button");
+        const delBt = document.createElement("button");
+        viewBt.textContent = "View";
+        delBt.textContent = "Delete";
+
+        viewBt.addEventListener("click", async () =>  {
+            const promise = await fetch("/api/plans/" + nameAndId.id);
+            const api = await (promise).json() as APIFormat;
+            if (api.state !== 0) {
+                doError("An unexpected error occurred: " + api.errMsgUser, api.errMsgDev);
+                return;
+            } else window.location.pathname += (window.location.pathname.endsWith("/") ? nameAndId.id : "/" + nameAndId.id);
+        });
+        delBt.addEventListener("click", async () => {
+            if (window.confirm("Are you sure you want to delete " + nameAndId.name + "(id=" + nameAndId.id + ")?")) {
+                await fetch("/api/del_plan_id/" + nameAndId.id);
+                listroot.removeChild(mesoLi);
+            }
+        });
+        mesoLi.append(nameAndId.name + " ", viewBt, delBt);
+        listroot.append(mesoLi);
     }
 
-});
+    document.getElementById("indexRoot")!.replaceChildren(root);
+}
+
+function doError(errMsgUser:string, errMsgDev:string) {
+    window.location.pathname = "";
+    window.alert(errMsgUser);
+    console.log("errMsgUser:" + errMsgUser + ", errMsgDev:" + errMsgDev)
+}
+
+if (elements.length > 0) {
+    if (elements.length == 1) {
+        if (elements[0] === "plans") {
+            makePlansList();
+        } else if (elements[0] === "exercises") {
+
+        } else {
+            //bad url
+            doError("This page does not exist", window.location.pathname);
+        }
+
+    } else if (elements[0] === "plans") {
+        if (elements[1] === "new") {
+            const newMeso:Mesocycle = {description: "a new plan", microcycles: [{
+                    name: "Microcycle 1",
+                    description: "",
+                    trainingUnits: []
+                }], name: "New Plan"}
+            makePlanView(newMeso);
+        } else {
+            const apiResponsePromise = await fetch("/api/plans/" + elements[1]);    //only meso view possible
+            const apiResponse = await (apiResponsePromise).json() as APIFormat;
+            if (apiResponse.state !== 0) doError(apiResponse.errMsgUser, apiResponse.errMsgDev);
+            else {
+                makePlanView(apiResponse.data as Mesocycle);
+            }
+        }
+
+    } else {
+        //bad url. try accessing one of /plans, /exercises
+        doError("This page does not exist", window.location.pathname);
+    }
+} else window.location.pathname = "/plans"

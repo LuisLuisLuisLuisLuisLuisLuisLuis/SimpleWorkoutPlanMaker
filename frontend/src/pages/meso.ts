@@ -1,5 +1,6 @@
 import type {Mesocycle} from "../PlanClasses.ts";
 import {MicroView} from "./micro.ts";
+import {isValidName} from "../Util.ts";
 
 export function makeMesoView(mesocycle: Mesocycle):HTMLDivElement {
     const root = document.createElement("div");
@@ -17,11 +18,11 @@ export function makeMesoView(mesocycle: Mesocycle):HTMLDivElement {
         namerow.replaceChildren(nameinput, doneNameBt);
         nameinput.defaultValue = mesocycle.name;
         nameinput.addEventListener("input", () => {
-            doneNameBt.disabled = nameinput.value.trim() === "";
+            doneNameBt.disabled = nameinput.value === "" || !isValidName(nameinput.value);
         });
     });
     doneNameBt.addEventListener("click", () => {
-        mesocycle.name = nameinput.value.trim();
+        mesocycle.name = nameinput.value;
         namerow.replaceChildren(mesocycle.name, editNameBt);
     });
 
@@ -37,7 +38,7 @@ export function makeMesoView(mesocycle: Mesocycle):HTMLDivElement {
 
     const descRow2 = document.createElement("tr");
     const descText = document.createElement("p");
-    descText.textContent = mesocycle.description !== null && mesocycle.description !== "" ? mesocycle.description.trim() : "";
+    descText.textContent = mesocycle.description !== null && mesocycle.description !== "" ? mesocycle.description : "";
     descRow2.classList.add("centered");
 
     const descArea = document.createElement("textarea");
@@ -52,7 +53,7 @@ export function makeMesoView(mesocycle: Mesocycle):HTMLDivElement {
         doneDescBt.hidden = false;
     });
     doneDescBt.addEventListener("click", () => {
-        mesocycle.description = descArea.value.trim();
+        mesocycle.description = descArea.value;
         doneDescBt.hidden = true;
         editDescBt.hidden = false;
         descArea.hidden = true;

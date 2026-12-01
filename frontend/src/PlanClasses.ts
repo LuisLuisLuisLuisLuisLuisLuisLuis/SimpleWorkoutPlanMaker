@@ -1,3 +1,7 @@
+export interface PlanList {
+    name:string;
+    id:number
+}
 
 export interface Exercise {
     name: string;

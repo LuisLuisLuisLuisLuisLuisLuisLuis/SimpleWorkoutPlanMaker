@@ -1,3 +1,7 @@
+export function isValidName(input: string): boolean {
+    return /^[a-zA-Z0-9_-]+( [a-zA-Z0-9_-]+)*$/.test(input);
+}
+
 export function makeListWithSwap(array: HTMLCollection, obj: HTMLTableCellElement, index: number) {
     const newlist = []
     for (let i = 0; i < index; i++) {
