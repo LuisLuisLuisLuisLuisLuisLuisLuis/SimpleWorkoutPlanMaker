@@ -26,6 +26,7 @@ public class SuperSet extends Technique {
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderColumn(name = "setListOrder")
+    @JoinColumn(name = "superset_id")
     private final List<SetList> setMatrix = new ArrayList<>(4);
 
     public List<SetList> getSetMatrix() {

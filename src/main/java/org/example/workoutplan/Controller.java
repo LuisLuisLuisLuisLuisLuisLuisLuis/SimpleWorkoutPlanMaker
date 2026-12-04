@@ -192,12 +192,16 @@ public class Controller {
 
     @GetMapping("/api/putMusclesAndExes")
     public void saveExes() {
-        for (Muscle muscle : Muscles.allMuscles) muscleRepoService.save(muscle);
-        for (Exercise exercise : Exercises.push) exerciseRepoService.save(exercise);
-        for (Exercise exercise : Exercises.pull) exerciseRepoService.save(exercise);
-        for (Exercise exercise : Exercises.corrective) exerciseRepoService.save(exercise);
-        for (Exercise exercise : Exercises.abs) exerciseRepoService.save(exercise);
-        for (Exercise exercise : Exercises.legs) exerciseRepoService.save(exercise);
+        for (Muscle muscle : Muscles.allMuscles) {
+            if (muscleRepoService.findByName(muscle.name()).isPresent()) continue;
+            muscleRepoService.save(muscle);
+        }
+        for (List<Exercise> list : new List[]{Exercises.pull, Exercises.push, Exercises.corrective, Exercises.abs, Exercises.legs}) {
+            for (Exercise exercise : list) {
+                if (exerciseRepoService.findByName(exercise.name()).isPresent()) continue;
+                exerciseRepoService.save(exercise);
+            }
+        }
     }
 
     @Autowired

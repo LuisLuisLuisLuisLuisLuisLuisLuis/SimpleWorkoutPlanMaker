@@ -25,15 +25,15 @@ public class SpaWebConfig implements WebMvcConfigurer {
                     @Override
                     protected Resource getResource(String resourcePath, Resource location) throws IOException {
                         Resource requestedResource = location.createRelative(resourcePath);
-                        if (requestedResource.exists() && requestedResource.isReadable()) {
+                        if (requestedResource.exists() && requestedResource.isReadable()) { //works for localhost:8080
                             SpaWebConfig.this.logger.log(Level.CONFIG, "SPA branch 1");
                             return requestedResource;
                         }
-                        if (resourcePath.startsWith("api/") || resourcePath.equals("api")) {
+                        if (resourcePath.startsWith("api/") || resourcePath.equals("api")) {    //works for localhost:8080/api
                             SpaWebConfig.this.logger.log(Level.CONFIG, "SPA branch 2");
                             return null;
                         }
-                        ClassPathResource classPathResource = new ClassPathResource("/static/index.html");
+                        ClassPathResource classPathResource = new ClassPathResource("/static/index.html");  //works for localhost:8080/x with x!=api
                         SpaWebConfig.this.logger.log(Level.CONFIG, classPathResource.getPath());
                         return classPathResource;
                     }

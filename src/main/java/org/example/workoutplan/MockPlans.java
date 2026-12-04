@@ -18,7 +18,6 @@ public class MockPlans {
     public static Mesocycle makeMockPlan(ExerciseRepoService exerciseRepoService) {
 
         Microcycle microcycle = new Microcycle("Microcycle 1");
-
         TrainingUnit trainingUnit_A = new TrainingUnit("Unit A");
 
         Exercise pushpus = exerciseRepoService.findByName(Exercises.Pushup.name()).orElseThrow();
@@ -27,10 +26,10 @@ public class MockPlans {
 
         TrainingDay push_A = new TrainingDay("Push A");
 
-        StraightSet pushups = new StraightSet(60, pushpus, push_A);
+        StraightSet pushups = new StraightSet(60, pushpus);
         pushups.getWorkingSets().add(new WorkingSet(12, 10, new Progress(1, Progress.ProgressUnit.REPS)));
 
-        StraightSet pseudoPSU = new StraightSet(60, pseudoPsu, push_A);
+        StraightSet pseudoPSU = new StraightSet(60, pseudoPsu);
         pseudoPSU.getWorkingSets().add(new WorkingSet(6, 0, new Progress(1, Progress.ProgressUnit.KILOS)));
 
         MayoSet tric = new MayoSet(exerciseRepoService.findByName(Exercises.BWTricEx.name()).orElseThrow(), 5, 5, 2, new WorkingSet(14, 10, new Progress(1, Progress.ProgressUnit.REPS)));
@@ -58,6 +57,23 @@ public class MockPlans {
         Mesocycle mesocycle = new Mesocycle("Test_meso_3");
         mesocycle.getMicrocycles().add(microcycle);
         return mesocycle;
+    }
+
+    public static Mesocycle ppls1(ExerciseRepoService exerciseRepoService) {
+
+        //first collect all exercises with orElseThrow("exercise missing")
+
+        Mesocycle mesocycle = new Mesocycle("PPLS1");
+        mesocycle.setDescription("Push, Pull, Legs, Straight Arm skills. Mix between weights and calisthenics.");
+
+        Microcycle microcycle1 = new Microcycle("Micro 1");
+
+        TrainingUnit unitA = new TrainingUnit("Unit A");
+        TrainingUnit unitB = new TrainingUnit("Unit B");
+        TrainingUnit unitC = new TrainingUnit("Unit C");
+
+        TrainingDay pushA = new TrainingDay("Push A");
+        return null;
     }
 
 

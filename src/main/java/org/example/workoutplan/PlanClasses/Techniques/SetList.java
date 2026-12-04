@@ -27,6 +27,7 @@ public class SetList {
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderColumn(name = "setOrder")
+    @JoinColumn(name = "setlist_id")
     private final List<WorkingSet> workingSets2 = new ArrayList<>(2); //appended '2' because name clashes with field name in straighset(when this field was orignially part of SuperSet)
 
     public List<WorkingSet> getWorkingSets2() {
