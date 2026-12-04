@@ -7,7 +7,6 @@ import org.example.workoutplan.PlanClasses.Exercises.Exercise;
 import org.example.workoutplan.PlanClasses.Exercises.Exercises;
 import org.example.workoutplan.PlanClasses.Muscles.Muscle;
 import org.example.workoutplan.PlanClasses.Muscles.Muscles;
-import org.example.workoutplan.PlanClasses.PlanLevels.DTO.MesoDTO;
 import org.example.workoutplan.PlanClasses.PlanLevels.Mesocycle;
 import org.example.workoutplan.PlanClasses.PlanLevels.Microcycle;
 import org.example.workoutplan.PlanClasses.PlanLevels.TrainingUnit;
@@ -16,7 +15,6 @@ import org.example.workoutplan.PlanClasses.Techniques.StraightSet;
 import org.example.workoutplan.PlanClasses.Techniques.SuperSet;
 import org.example.workoutplan.PlanClasses.Techniques.WorkingSet;
 import org.example.workoutplan.PlanClasses.WaysOfProgress.Progress;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -39,7 +37,6 @@ public class Controller {
     }
 
     private static final Logger logger = Logger.getLogger(Controller.class.getName());
-    private static final org.slf4j.Logger log = LoggerFactory.getLogger(Controller.class);
 
     private final MesoRepoService mesoRepoService;
     private final ExerciseRepoService exerciseRepoService;
