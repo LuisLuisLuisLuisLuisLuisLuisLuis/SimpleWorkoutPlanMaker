@@ -76,7 +76,7 @@ public class APICommunication {
      */
     private static APIFormat makeAPIFormat(Object data) {
         return new APIFormat(
-                0,
+                200,
                 data,
                 data != null ? data.getClass().getSimpleName() : "null",
                 "",

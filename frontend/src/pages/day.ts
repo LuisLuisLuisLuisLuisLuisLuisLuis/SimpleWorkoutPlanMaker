@@ -11,21 +11,7 @@ import {
     type TrainingDay,
     type WorkingSet
 } from "../PlanClasses.ts";
-import dayContent from "./HTML/day.html?raw"
 import {copyProps} from "../Util.ts";
-
-
-export async function showDayView(apiResponse: APIFormat) {
-    document.getElementById("contentRoot")!.innerHTML = dayContent;
-    if (apiResponse.state === 0) document.getElementById("contentRoot")!.replaceChildren(makeDayView(apiResponse.data as TrainingDay));
-    else makeErrorView(apiResponse)
-}
-
-function makeErrorView(apiResponse: APIFormat) {
-    const errMsgP = document.createElement("p");
-    errMsgP.textContent = apiResponse.errMsgUser;
-    document.getElementById("dayRoot")!.appendChild(errMsgP)
-}
 
 export function makeDayView(day: TrainingDay):HTMLTableElement {
     const table: HTMLTableElement = document.createElement("table");
@@ -57,7 +43,7 @@ export function makeDayView(day: TrainingDay):HTMLTableElement {
     }
 
     const addExButton  = document.createElement("button");
-    addExButton.textContent = "+";
+    addExButton.textContent = "➕💪";
     addExButton.addEventListener("click", async () => {
         let technique: Technique = {name : "", description : ""};
         const stuff = await techToEditableRow(technique)
@@ -124,10 +110,6 @@ async function techToEditableRow(technique: Technique) {
     buttonCell.appendChild(acceptButton);
     buttonCell.appendChild(cancelButton);
 
-    const exResponse = await fetch("/api/exercises/list");
-    const exAPIFormat = await exResponse.json() as APIFormat;
-    if (exAPIFormat.state != 0) {cancelButton.dispatchEvent(new Event("click")); return;}   //todo: error message
-
     selectTechniqueDropdown.addEventListener("change", async () => {
         acceptButton.disabled = false;
         exCell.replaceChildren();
@@ -151,10 +133,11 @@ async function techToEditableRow(technique: Technique) {
 
             newTechnique = straightset;
 
-            const chooseExDropdown = await makeChooseExerciseDropdown(exAPIFormat.data as Exercise[]);
+            const chooseExDropdownStuff = await makeChooseExerciseDropdown();
+            const chooseExDropdown = chooseExDropdownStuff.selectExercises;
             exCell.replaceChildren(chooseExDropdown);   // always replace children of these cells
             chooseExDropdown.addEventListener("change", () => {
-                straightset.exercise = (exAPIFormat.data as Exercise[])[chooseExDropdown.selectedIndex];
+                straightset.exercise = (chooseExDropdownStuff.exercises)[chooseExDropdown.selectedIndex];
             });
 
             let progress: Progress = new class implements Progress {increment = 1;progressUnit = ProgressUnit.KILOS;};
@@ -223,10 +206,11 @@ async function techToEditableRow(technique: Technique) {
             newTechnique = mayoset;
             setCell.replaceChildren("Rep match");
 
-            const chooseExDropdown = await makeChooseExerciseDropdown(exAPIFormat.data as Exercise[]);
+            const chooseExDropdownStuff = await makeChooseExerciseDropdown();
+            const chooseExDropdown = chooseExDropdownStuff.selectExercises;
             exCell.replaceChildren(chooseExDropdown);   // always replace children of these cells
             chooseExDropdown.addEventListener("change", () => {
-                mayoset.exercise = (exAPIFormat.data as Exercise[])[chooseExDropdown.selectedIndex];
+                mayoset.exercise = (chooseExDropdownStuff.exercises)[chooseExDropdown.selectedIndex];
             });
 
             if (fromExisting) {
@@ -303,14 +287,15 @@ async function techToEditableRow(technique: Technique) {
                 progressRow.replaceChildren(selectProgressDropdown);
                 progTable.children.length != 0 ? progTable.lastChild?.after(progressRow) : progTable.replaceChildren(progressRow);
 
-                const chooseExDropdown= await makeChooseExerciseDropdown(exAPIFormat.data as Exercise[]);
+                const chooseExDropdownStuff= await makeChooseExerciseDropdown();
+                const chooseExDropdown = chooseExDropdownStuff.selectExercises;
                 chooseExDropdown.addEventListener("change", () => {
-                    superset.exercises[getIndex()] = ((exAPIFormat.data as Exercise[])[chooseExDropdown.selectedIndex]);    // change the exercise
+                    superset.exercises[getIndex()] = (chooseExDropdownStuff.exercises[chooseExDropdown.selectedIndex]);    // change the exercise
                 });
                 newExRow.appendChild(chooseExDropdown);
 
                 if (exAndSets == null) {
-                    superset.exercises.push((exAPIFormat.data as Exercise[])[chooseExDropdown.selectedIndex]);  // add the new exercise.
+                    superset.exercises.push(chooseExDropdownStuff.exercises[chooseExDropdown.selectedIndex]);  // add the new exercise.
 
                     let progress: Progress = new class implements Progress {increment = 1;progressUnit = ProgressUnit.KILOS;};
                     const setList: SetList = {workingSets2: []};
@@ -480,17 +465,27 @@ function makeSelectProgressDropdown() {
 /**
  * @return select : HTMLSelectElement, list : Exercise[]
  */
-async function makeChooseExerciseDropdown(exercises: Exercise[]) {
+async function makeChooseExerciseDropdown() {
 
     const selectExercises: HTMLSelectElement = document.createElement("select");
+    const exercises:Exercise[] = []
 
-    for (const exercise of exercises) {
-        const option = document.createElement("option");
-        option.textContent = exercise.name;
-        selectExercises.options.add(option);
+    for (const extype of ["Push", "Pull", "Corrective", "Abs", "Legs"]) {
+        const group = document.createElement("optgroup")
+        group.label = extype;
+        const exResponse = await fetch("/api/exercises/" + extype.toLowerCase());
+        const exAPIFormat = await exResponse.json() as APIFormat;
+        if (exResponse.status !== 200) continue;
+        for (const exercise of exAPIFormat.data as Exercise[]) {
+            const option = document.createElement("option");
+            option.textContent = exercise.name;
+            group.append(option);
+            exercises.push(exercise);
+        }
+        selectExercises.append(group)
     }
 
-    return selectExercises;
+    return {selectExercises, exercises};
 }
 
 /**
@@ -550,7 +545,7 @@ function techToRow (day: TrainingDay, technique: Technique, table: HTMLTableElem
         table.removeChild(row);
     });
 
-    editButton.textContent = "🖊";
+    editButton.textContent = "✏️";
     delButton.textContent = "🗑️";
 
     buttonCell.appendChild(editButton);
@@ -646,6 +641,7 @@ class EnableDragInTable {
         this.afterDrag = v;
     }
 
+    // @ts-ignore
     private afterDrag = (index_d: number, index_t: number) => {}
 
     constructor(table: HTMLTableElement) {

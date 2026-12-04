@@ -21,10 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Nullable;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -82,6 +79,7 @@ public class Controller {
         try {
             Long id = Long.parseLong(mesoID);
             Optional<Mesocycle> mesocycleOptional = mesoRepoService.findByID(id);
+            logger.log(Level.INFO, id + "=" + mesocycleOptional.isPresent());
             if (mesocycleOptional.isEmpty()) return APICommunication.makeAPIErrorResponse("There is no mesocycle with ID=" + id);
             if (microN == null) return APICommunication.makeAPIResponse(mesocycleOptional.get());
 
@@ -117,8 +115,6 @@ public class Controller {
             else {
                 return APICommunication.makeAPIErrorResponse("No exercise with name '" + name + "' exists. Try a different name.");
             }
-        } else {
-            return APICommunication.makeAPIResponse(exerciseRepoService.findAll());
         }
     }
 
@@ -183,7 +179,11 @@ public class Controller {
     @GetMapping("/api/putMusclesAndExes")
     public void saveExes() {
         for (Muscle muscle : Muscles.allMuscles) muscleRepoService.save(muscle);
-        for (Exercise exercise : Exercises.allExercises) exerciseRepoService.save(exercise);
+        for (Exercise exercise : Exercises.push) exerciseRepoService.save(exercise);
+        for (Exercise exercise : Exercises.pull) exerciseRepoService.save(exercise);
+        for (Exercise exercise : Exercises.corrective) exerciseRepoService.save(exercise);
+        for (Exercise exercise : Exercises.abs) exerciseRepoService.save(exercise);
+        for (Exercise exercise : Exercises.legs) exerciseRepoService.save(exercise);
     }
 
     @Autowired

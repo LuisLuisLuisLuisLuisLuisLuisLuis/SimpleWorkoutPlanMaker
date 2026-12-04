@@ -8,7 +8,7 @@ export function makeMesoView(mesocycle: Mesocycle):HTMLDivElement {
     namerow.classList.add("centered");
     namerow.textContent = mesocycle.name;
     const editNameBt = document.createElement("button");
-    editNameBt.textContent = "🖊";
+    editNameBt.textContent = "✏️";
     const doneNameBt = document.createElement("button");
     const nameinput = document.createElement("input");
     doneNameBt.textContent = "Done";
@@ -31,7 +31,7 @@ export function makeMesoView(mesocycle: Mesocycle):HTMLDivElement {
     descRow.textContent = "Description:"
     const editDescBt = document.createElement("button");
     const doneDescBt = document.createElement("button");
-    editDescBt.textContent = "🖊";
+    editDescBt.textContent = "✏️";
     doneDescBt.hidden = true;
     doneDescBt.textContent = "Done";
     descRow.append(editDescBt, doneDescBt);

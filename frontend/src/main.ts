@@ -1,6 +1,6 @@
 import './style.css'
 import type {APIFormat} from "./APICommunication.ts";
-import type {Exercise, Mesocycle, PlanList} from "./PlanClasses.ts";
+import type {Mesocycle, PlanList} from "./PlanClasses.ts";
 import {makeMesoView} from "./pages/meso.ts";
 
 const path = window.location.pathname;
@@ -24,7 +24,7 @@ elements[x] -> ..
 
 function makeBackBt() {
     const backBt = document.createElement("button");
-    backBt.textContent = "< Back";
+    backBt.textContent = "↩️ Back";
     return backBt;
 }
 
@@ -115,7 +115,6 @@ async function makePlansList() {
 }
 
 function doError(errMsgUser:string, errMsgDev:string) {
-    window.location.pathname = "";
     window.alert(errMsgUser);
     console.log("errMsgUser:" + errMsgUser + ", errMsgDev:" + errMsgDev)
 }
@@ -124,11 +123,10 @@ if (elements.length > 0) {
     if (elements.length == 1) {
         if (elements[0] === "plans") {
             makePlansList();
-        } else if (elements[0] === "exercises") {
-
         } else {
             //bad url
             doError("This page does not exist", window.location.pathname);
+            window.location.pathname = "/plans"
         }
 
     } else if (elements[0] === "plans") {
@@ -142,7 +140,11 @@ if (elements.length > 0) {
         } else {
             const apiResponsePromise = await fetch("/api/plans/" + elements[1]);    //only meso view possible
             const apiResponse = await (apiResponsePromise).json() as APIFormat;
-            if (apiResponse.state !== 0) doError(apiResponse.errMsgUser, apiResponse.errMsgDev);
+            console.log(apiResponse)
+            if (apiResponse.state !== 0) {
+                doError(apiResponse.errMsgUser, apiResponse.errMsgDev);
+                window.location.pathname = "/plans"
+            }
             else {
                 makePlanView(apiResponse.data as Mesocycle);
             }
@@ -151,5 +153,8 @@ if (elements.length > 0) {
     } else {
         //bad url. try accessing one of /plans, /exercises
         doError("This page does not exist", window.location.pathname);
+        window.location.pathname = "/plans"
     }
-} else window.location.pathname = "/plans"
+} else {
+    window.location.pathname = "/plans"
+}

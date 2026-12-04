@@ -6,6 +6,8 @@ export class MicroView {
 
     private readonly rootTable:HTMLTableElement = document.createElement("table");
 
+    private addBtRow = document.createElement("tr");
+
     private readonly microcycle: Microcycle;
 
     getMicroView() {return this.rootTable};
@@ -51,7 +53,7 @@ export class MicroView {
             const doneBt = document.createElement("button");
             doneBt.textContent = "Done";
             doneBt.hidden = true;
-            editBt.textContent = "🖊";
+            editBt.textContent = "✏️";
             delBt.textContent = "🗑️";
             btRow.classList.add("put-content-right");
             btRow.replaceChildren(editBt, delBt, doneBt);
@@ -141,12 +143,11 @@ export class MicroView {
             unit.trainingDays[index_rowt] = dayd;
         });
 
-        const addBtRow = document.createElement("tr");
-        tbody.appendChild(addBtRow);
+        tbody.appendChild(this.addBtRow);
 
         const addBtRowIndex = () => {
             for (let i = 0; i < tbody.rows.length; i++) {
-                if (tbody.rows[i] === addBtRow) return  i;
+                if (tbody.rows[i] === this.addBtRow) return  i;
             }
             return -1;
         }
@@ -154,10 +155,10 @@ export class MicroView {
         const makeAddDayBt = () => {
 
             const addDayBt = document.createElement("button");
-            addDayBt.textContent = "Add Day";
+            addDayBt.textContent = "➕ Day";
             const addbtCell = document.createElement("td");
             addbtCell.appendChild(addDayBt);
-            addBtRow.appendChild(addbtCell);
+            this.addBtRow.appendChild(addbtCell);
 
             const colIndex = () => {
                 const n = findThingInTable(tbody, addDayBt);
@@ -166,7 +167,7 @@ export class MicroView {
             }
 
             const enableDisableAddDayBts = (disabled: boolean) => {
-                for (let cell of addBtRow.cells) {
+                for (let cell of this.addBtRow.cells) {
                     for (let child of cell.children) {
                         if (child instanceof HTMLButtonElement && child.textContent === addDayBt.textContent) child.disabled = disabled;
                     }
@@ -228,7 +229,7 @@ export class MicroView {
                         newrow.appendChild(document.createElement("td"));
                     }
                     cancelBt.addEventListener("click", () => tbody.removeChild(newrow));
-                    addBtRow.before(newrow);
+                    this.addBtRow.before(newrow);
                     freeCellIndex = addBtRowIndex()-1;
                 }
                 // fill existing cell
@@ -244,7 +245,7 @@ export class MicroView {
         //add AddUnit bt
         const addUnitTd = document.createElement("td");
         const addUnitBt = document.createElement("button");
-        addUnitBt.textContent = "↓  Add Unit";
+        addUnitBt.textContent = "➕ Unit";
         addUnitBt.style.width = "80px";
         addUnitBt.style.height = "25px";
         addUnitTd.appendChild(addUnitBt);
@@ -269,7 +270,7 @@ export class MicroView {
             this.addUnitHeader(newunit);
             this.rootTable.tHead?.appendChild(addUnitTd);
             for (let row of this.rootTable.rows) {
-                if (row === addBtRow) continue;
+                if (row === this.addBtRow) continue;
                 row.appendChild(document.createElement("td"));
             }
             console.log(trainingUnits.length + " + " + this.microcycle.trainingUnits.length)
@@ -285,7 +286,7 @@ export class MicroView {
 
         const editBt = document.createElement("button");
         const delBt = document.createElement("button");
-        editBt.textContent = "🖊";
+        editBt.textContent = "✏️";
         delBt.textContent = "🗑️";
         const nameinput = document.createElement("input");
         const acceptBt = document.createElement("button");
@@ -336,7 +337,7 @@ export class MicroView {
                     }
                     if (empty) rowsToRemove.push(row);
                 }
-                rowsToRemove.forEach(row => row.remove());
+                rowsToRemove.forEach(row => {if (row!==this.addBtRow) row.remove()});
             }
         });
         th.textContent = unit.name + " ";
@@ -390,7 +391,7 @@ class EnableCellDragInTable {
     setAfterDrag(v: (coli:number, index_rowd: number, index_rowt: number) => void) {
         this.afterDrag = v;
     }
-
+    //@ts-ignore
     private afterDrag = (coli: number, index_rowd: number, index_rowt: number) => {}
 
     updateAllowed(allowedCells: Set<HTMLTableCellElement>) {

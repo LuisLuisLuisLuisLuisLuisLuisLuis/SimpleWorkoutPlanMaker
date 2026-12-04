@@ -20,12 +20,12 @@ public class Muscles {
     public static Muscle RearDelt = new Muscle("RearDelt");
     public static Muscle Rhomboids = new Muscle("Rhomboids");
     public static Muscle RotatorCuff = new Muscle("RotatorCuff");
+    public static Muscle Grip = new Muscle("Grip/Hands/Forearms");
     public static Muscle SerratusAnt = new Muscle("SerratusAnt");
     public static Muscle SideDelt = new Muscle("SideDelt");
     public static Muscle Traps = new Muscle("Traps");
     public static Muscle Triceps = new Muscle("Triceps");
     public static Muscle UpperAbs = new Muscle("UpperAbs");
-    public static Muscle UpperBack_exclLats = new Muscle("UpperBack_exclLats");
     public static Muscle UpperChest = new Muscle("UpperChest");
 
     public static List<Muscle> allMuscles = List.of(
@@ -51,7 +51,7 @@ public class Muscles {
             Traps,
             Triceps,
             UpperAbs,
-            UpperBack_exclLats,
-            UpperChest
+            UpperChest,
+            Grip
     );
 }

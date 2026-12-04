@@ -1,14 +1,42 @@
+#services:
+#  postgres:
+#    image: postgres:18
+#    environment:
+#      POSTGRES_DB: training
+#      POSTGRES_USER: training
+#      POSTGRES_PASSWORD: password
+#    ports:
+#      - "5433:5432"
+#    volumes:
+#      - postgres-data:/var/lib/postgresql
+#
+#volumes:
+#  postgres-data:
+
 services:
-  postgres:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/training
+      SPRING_DATASOURCE_USERNAME: training
+      SPRING_DATASOURCE_PASSWORD: password
+    depends_on:
+      db:
+          condition: service_healthy
+  db:
     image: postgres:18
     environment:
       POSTGRES_DB: training
       POSTGRES_USER: training
-      POSTGRES_PASSWORD: password
-    ports:
-      - "5433:5432"
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-training}
     volumes:
       - postgres-data:/var/lib/postgresql
-
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U training -d training"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 volumes:
   postgres-data:

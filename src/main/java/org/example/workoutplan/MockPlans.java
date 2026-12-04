@@ -28,7 +28,7 @@ public class MockPlans {
 
         TrainingUnit trainingUnit_A = new TrainingUnit("Unit A");
 
-        Exercise pushpus = exerciseRepoService.findByName(Exercises.Pushup_Pecs.name()).orElseThrow();
+        Exercise pushpus = exerciseRepoService.findByName(Exercises.Pushup.name()).orElseThrow();
         Exercise pseudoPsu = exerciseRepoService.findByName(Exercises.PseudoplPSU.name()).orElseThrow();
         Exercise curls = exerciseRepoService.findByName(Exercises.DBCurl.name()).orElseThrow();
 
