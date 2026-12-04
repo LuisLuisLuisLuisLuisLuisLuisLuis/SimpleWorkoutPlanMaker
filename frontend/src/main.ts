@@ -3,6 +3,17 @@ import type {APIFormat} from "./APICommunication.ts";
 import type {Mesocycle, PlanList} from "./PlanClasses.ts";
 import {makeMesoView} from "./pages/meso.ts";
 
+window.addEventListener("error", (event: ErrorEvent) => {
+    console.error(event.error);
+    window.alert("An unexpected error occurred: " + event.message)
+});
+
+window.addEventListener("unhandledrejection", (event: PromiseRejectionEvent) => {
+    console.error("Unhandled promise rejection:", event.reason);
+    const message = event.reason instanceof Error ? event.reason.message : String(event.reason);
+    window.alert("Unhandled promise rejection: " + message)
+});
+
 const path = window.location.pathname;
 let elements = path.endsWith("/") ? path.slice(0, path.length-1).split("/") : path.split("/");
 console.log(path)
@@ -56,7 +67,9 @@ function makePlanView(mesocycle: Mesocycle) {
         });
 
         if (!response.ok) {
-            throw new Error(`HTTP error: ${response.status}`);
+            const api = (await response.json()) as APIFormat;
+            window.alert(api.errMsgUser);
+            console.log(api.errMsgDev);
         }
     });
 
@@ -73,7 +86,7 @@ async function makePlansList() {
     caption.style.marginTop = "20px";
     const apiResponsePromise = await fetch("/api/listplans");
     const apiResponse = await (apiResponsePromise).json() as APIFormat;
-    if (apiResponse.state !== 0) {
+    if (apiResponsePromise.status !== 200) {
         doError("An unexpected error occurred:" + apiResponse.errMsgUser, apiResponse.errMsgDev);
         return;
     }
@@ -96,7 +109,7 @@ async function makePlansList() {
         viewBt.addEventListener("click", async () =>  {
             const promise = await fetch("/api/plans/" + nameAndId.id);
             const api = await (promise).json() as APIFormat;
-            if (api.state !== 0) {
+            if (promise.status !== 200) {
                 doError("An unexpected error occurred: " + api.errMsgUser, api.errMsgDev);
                 return;
             } else window.location.pathname += (window.location.pathname.endsWith("/") ? nameAndId.id : "/" + nameAndId.id);
@@ -141,7 +154,7 @@ if (elements.length > 0) {
             const apiResponsePromise = await fetch("/api/plans/" + elements[1]);    //only meso view possible
             const apiResponse = await (apiResponsePromise).json() as APIFormat;
             console.log(apiResponse)
-            if (apiResponse.state !== 0) {
+            if (apiResponsePromise.status !== 200) {
                 doError(apiResponse.errMsgUser, apiResponse.errMsgDev);
                 window.location.pathname = "/plans"
             }

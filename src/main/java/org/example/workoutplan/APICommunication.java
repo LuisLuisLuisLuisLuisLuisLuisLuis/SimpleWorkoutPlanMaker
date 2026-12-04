@@ -2,6 +2,8 @@ package org.example.workoutplan;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -30,8 +32,8 @@ public class APICommunication {
      * @param errMsgUser An understandable message from which the user can benefit.
      * @return JSON
      */
-    public static String makeAPIErrorResponse(String errMsgUser) {
-        return makeErrorMsgJSON(errMsgUser, "");
+    public static ResponseEntity<String> makeAPIErrorResponse(String errMsgUser, int status) {
+        return makeErrorMsgJSON(errMsgUser, "", status);
     }
 
     /**
@@ -39,8 +41,8 @@ public class APICommunication {
      * @param errMsgUser An understandable message from which the user can benefit.
      * @return JSON
      */
-    public static String makeAPIErrorResponse(String errMsgUser, Exception exception) {
-        return makeErrorMsgJSON(errMsgUser, exception);
+    public static ResponseEntity<String> makeAPIErrorResponse(String errMsgUser, Exception exception, int status) {
+        return makeErrorMsgJSON(errMsgUser, exception, status);
     }
 
     /**
@@ -49,8 +51,8 @@ public class APICommunication {
      * @param errMsgDev A message intended for developers.
      * @return JSON
      */
-    public static String makeAPIErrorResponse(String errMsgUser, String errMsgDev) {
-        return makeErrorMsgJSON(errMsgUser, errMsgDev);
+    public static ResponseEntity<String> makeAPIErrorResponse(String errMsgUser, String errMsgDev, int status) {
+        return makeErrorMsgJSON(errMsgUser, errMsgDev, status);
     }
 
     /**
@@ -59,13 +61,14 @@ public class APICommunication {
      * @param data any object
      * @return JSON
      */
-    public static String makeAPIResponse(Object data) {
+    public static ResponseEntity<String> makeAPIResponse(Object data) {
         try {
-            String result = Util.ObjectMapper.writeValueAsString(makeAPIFormat(data));
+            APIFormat apiFormat = makeAPIFormat(data);
+            String result = Util.ObjectMapper.writeValueAsString(apiFormat);
             logger.log(Level.INFO, "CREATED JSON: " + result);
-            return result;
+            return ResponseEntity.status(apiFormat.state).contentType(MediaType.APPLICATION_JSON).body(result);
         } catch (JsonProcessingException jsonProcessingException) {
-            return makeErrorMsgJSON("An unexpected error occurred.", jsonProcessingException);
+            return makeErrorMsgJSON("An unexpected error occurred.", jsonProcessingException, 500);
         }
     }
 
@@ -84,8 +87,8 @@ public class APICommunication {
     }
 
 
-    private static String makeErrorMsgJSON(String errMsgUser, Exception exception) {
-        return makeErrorMsgJSON(errMsgUser, exception.getMessage());
+    private static ResponseEntity<String> makeErrorMsgJSON(String errMsgUser, Exception exception, int status) {
+        return makeErrorMsgJSON(errMsgUser, exception.getMessage(), status);
     }
 
     /**
@@ -93,13 +96,13 @@ public class APICommunication {
      * @param errMsgDev A message intended for developers.
      * @return JSON
      */
-    private static String makeErrorMsgJSON(String errMsgUser, String errMsgDev) {
+    private static ResponseEntity<String> makeErrorMsgJSON(String errMsgUser, String errMsgDev, int status) {
         try {
-            String result = Util.ObjectMapper.writeValueAsString(new APIFormat(1,null,null,errMsgUser, errMsgDev));
-            logger.log(Level.INFO, "CREATED JSON: " + result);
-            return result;
+            String result = Util.ObjectMapper.writeValueAsString(new APIFormat(status,null,null,errMsgUser, errMsgDev));
+            logger.log(Level.WARNING, "CREATED ERROR JSON: " + result);
+            return ResponseEntity.status(status).contentType(MediaType.APPLICATION_JSON).body(result);
         } catch (JsonProcessingException e) {
-            throw new RuntimeException(e.getOriginalMessage()); //shouldnt happen since the mapper only needs to transform strings and basic types.
+            throw new RuntimeException(e.getOriginalMessage()); //shouldn't happen since the mapper only needs to transform strings and basic types.
         }
     }
 }

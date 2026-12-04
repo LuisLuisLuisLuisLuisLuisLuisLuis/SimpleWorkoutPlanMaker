@@ -18,6 +18,7 @@ import org.example.workoutplan.PlanClasses.Techniques.WorkingSet;
 import org.example.workoutplan.PlanClasses.WaysOfProgress.Progress;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Nullable;
@@ -52,17 +53,17 @@ public class Controller {
 
 
     @GetMapping("/api/plans/{mesoID}")
-    public String getMeso(@PathVariable String mesoID) {
+    public ResponseEntity<String> getMeso(@PathVariable String mesoID) {
         return getPlan(mesoID, null, null, null);
     }
 
     @GetMapping("/api/plans/{mesoID}/{microN}")
-    public String getMicro(@PathVariable String mesoID, @PathVariable String microN) {
+    public ResponseEntity<String> getMicro(@PathVariable String mesoID, @PathVariable String microN) {
         return getPlan(mesoID, microN, null, null);
     }
 
     @GetMapping("/api/plans/{mesoID}/{microN}/{unitN}")
-    public String getUnit(@PathVariable String mesoID, @PathVariable String microN, @PathVariable String unitN) {
+    public ResponseEntity<String> getUnit(@PathVariable String mesoID, @PathVariable String microN, @PathVariable String unitN) {
         return getPlan(mesoID, microN, unitN, null);
     }
 
@@ -75,69 +76,85 @@ public class Controller {
      * @return result as JSON String
      */
     @GetMapping("/api/plans/{mesoID}/{microN}/{unitN}/{dayN}")
-    public String getPlan(@PathVariable String mesoID, @PathVariable @Nullable String microN, @PathVariable @Nullable String unitN, @PathVariable @Nullable String dayN) {
+    public ResponseEntity<String> getPlan(@PathVariable String mesoID, @PathVariable @Nullable String microN, @PathVariable @Nullable String unitN, @PathVariable @Nullable String dayN) {
         try {
             Long id = Long.parseLong(mesoID);
             Optional<Mesocycle> mesocycleOptional = mesoRepoService.findByID(id);
             logger.log(Level.INFO, id + "=" + mesocycleOptional.isPresent());
-            if (mesocycleOptional.isEmpty()) return APICommunication.makeAPIErrorResponse("There is no mesocycle with ID=" + id);
+            if (mesocycleOptional.isEmpty()) return APICommunication.makeAPIErrorResponse("There is no mesocycle with ID=" + id, 404);
             if (microN == null) return APICommunication.makeAPIResponse(mesocycleOptional.get());
 
             Mesocycle mesocycle = mesocycleOptional.get();
 
             Integer microInt = makeIntOrElseNull(microN);
-            if (microInt == null) return APICommunication.makeAPIErrorResponse("Error: microcycles must be identified by their number in the mesocycle. Given: " + microN);
-            if (microInt > mesocycle.getMicrocycles().size()) return APICommunication.makeAPIErrorResponse("Microcycle index out of bounds (" + mesocycle.getMicrocycles().size() + " microcycles). Given: " + microInt);
+            if (microInt == null) return APICommunication.makeAPIErrorResponse("Error: microcycles must be identified by their number in the mesocycle. Given: " + microN, 400);
+            if (microInt > mesocycle.getMicrocycles().size()) return APICommunication.makeAPIErrorResponse("Microcycle index out of bounds (" + mesocycle.getMicrocycles().size() + " microcycles). Given: " + microInt, 404);
             Microcycle microcycle = mesocycle.getMicrocycles().get(microInt -1);
             if (unitN == null) return APICommunication.makeAPIResponse(microcycle);
 
 
             Integer trainingUnitInt = makeIntOrElseNull(unitN);
-            if (trainingUnitInt == null) return APICommunication.makeAPIErrorResponse("Training unit index must be an integer, given: " + unitN);
-            if (trainingUnitInt > microcycle.getTrainingUnits().size()) return APICommunication.makeAPIErrorResponse("Training unit index is out of bounds (" + microcycle.getTrainingUnits().size() + " training units). Given: " + trainingUnitInt);
+            if (trainingUnitInt == null) return APICommunication.makeAPIErrorResponse("Training unit index must be an integer, given: " + unitN, 400);
+            if (trainingUnitInt > microcycle.getTrainingUnits().size()) return APICommunication.makeAPIErrorResponse("Training unit index is out of bounds (" + microcycle.getTrainingUnits().size() + " training units). Given: " + trainingUnitInt, 404);
             TrainingUnit trainingUnit = microcycle.getTrainingUnits().get(trainingUnitInt - 1);
             if (dayN == null) return APICommunication.makeAPIResponse(trainingUnit);
 
 
             Integer dayInt = makeIntOrElseNull(dayN);
-            if (dayInt == null) return APICommunication.makeAPIErrorResponse("Day index must be an integer, given: " + dayN);
-            if (dayInt > trainingUnit.getNTrainingDays()) return APICommunication.makeAPIErrorResponse("Day index out of bounds (" + trainingUnit.getNTrainingDays() + " days). Given: " + dayInt);
+            if (dayInt == null) return APICommunication.makeAPIErrorResponse("Day index must be an integer, given: " + dayN, 400);
+            if (dayInt > trainingUnit.getNTrainingDays()) return APICommunication.makeAPIErrorResponse("Day index out of bounds (" + trainingUnit.getNTrainingDays() + " days). Given: " + dayInt, 404);
             return APICommunication.makeAPIResponse(trainingUnit.getTrainingDay(dayInt - 1));
         }
-        catch (NumberFormatException numberFormatException) {return APICommunication.makeAPIErrorResponse("Error: mesocycles must be identified by ID (number). Given: " + mesoID, numberFormatException);}
+        catch (NumberFormatException numberFormatException) {return APICommunication.makeAPIErrorResponse("Error: mesocycles must be identified by ID (number). Given: " + mesoID, numberFormatException, 400);}
     }
 
     @GetMapping("/api/exercises/{name}")
-    public String getExercise(@PathVariable String name) {
-        if (!Objects.equals(name, "list")) {
+    public ResponseEntity<String> getExercise(@PathVariable String name) {
+        if (Objects.equals(name, "list")) {
+            return APICommunication.makeAPIResponse(exerciseRepoService.findAll());
+        } else if (name.equals("push") || name.equals("pull") || name.equals("corrective") || name.equals("legs") || name.equals("abs")) {
+            List<Exercise> toFind = switch (name) {
+                case "pull" -> Exercises.pull;
+                case "corrective" -> Exercises.corrective;
+                case "legs" -> Exercises.legs;
+                case "abs" -> Exercises.abs;
+                default -> Exercises.push;
+            };
+            List<Exercise> exercises = new ArrayList<>(toFind);
+            for (String e_name : toFind.stream().map(Exercise::name).toList()) {
+                Optional<Exercise> exerciseOptional = exerciseRepoService.findByName(e_name);
+                exerciseOptional.ifPresent(exercises::add);
+            }
+            return APICommunication.makeAPIResponse(exercises);
+        } else {
             Exercise exercise = exerciseRepoService.findByName(name).orElse(null);
             if (exercise != null) return APICommunication.makeAPIResponse(exercise);
             else {
-                return APICommunication.makeAPIErrorResponse("No exercise with name '" + name + "' exists. Try a different name.");
+                return APICommunication.makeAPIErrorResponse("No exercise with name '" + name + "' exists. Try a different name or one of list,push,pull,legs,corrective,abs.", 404);
             }
         }
     }
 
 
     @GetMapping("/api/technique/{technique}")
-    public String getTechnique(@PathVariable String technique) {
+    public ResponseEntity<String> getTechnique(@PathVariable String technique) {
         return switch (technique) {
             case "Straightset" -> APICommunication.makeAPIResponse(new StraightSet());
             case "Mayoset" -> APICommunication.makeAPIResponse(new MayoSet());
             case "Superset" -> APICommunication.makeAPIResponse(new SuperSet());
             case "Workingset" -> APICommunication.makeAPIResponse(new WorkingSet());
             case "list" -> APICommunication.makeAPIResponse(List.of(getTechnique("Straightset"), getTechnique("Mayoset"), getTechnique("Superset")));
-            default -> APICommunication.makeAPIErrorResponse("There is no technique called '" + technique + "'. Try one of Straightset, Mayoset, Superset or Workingset.");
+            default -> APICommunication.makeAPIErrorResponse("There is no technique called '" + technique + "'. Try one of Straightset, Mayoset, Superset or Workingset.", 404);
         };
     }
 
     @GetMapping("/api/progress/{progress}")
-    public String getProgress(@PathVariable String progress) {
+    public ResponseEntity<String> getProgress(@PathVariable String progress) {
         return switch (progress) {
             case "KILOS" -> APICommunication.makeAPIResponse(new Progress(1, Progress.ProgressUnit.KILOS));
             case "REPS" -> APICommunication.makeAPIResponse(new Progress(1, Progress.ProgressUnit.REPS));
             case "SECONDS" -> APICommunication.makeAPIResponse(new Progress(1, Progress.ProgressUnit.SECONDS));
-            default -> APICommunication.makeAPIErrorResponse("There is no progress called '" + progress + "'. Try one of KILOS, REPS, SECONDS.");
+            default -> APICommunication.makeAPIErrorResponse("There is no progress called '" + progress + "'. Try one of KILOS, REPS, SECONDS.", 404);
         };
     }
 
@@ -166,7 +183,7 @@ public class Controller {
     }
 
     @GetMapping("/api/listplans")
-    public String listPlanNames() {
+    public ResponseEntity<String> listPlanNames() {
         return APICommunication.makeAPIResponse(mesoRepoService.findAll().stream().map((mesocycle -> Map.of("name", mesocycle.getName(), "id", mesocycle.getId()))).toList());
     }
 

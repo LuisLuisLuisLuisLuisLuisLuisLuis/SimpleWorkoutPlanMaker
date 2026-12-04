@@ -122,7 +122,7 @@ async function techToEditableRow(technique: Technique) {
                 const techResponse = await fetch("/api/technique/Straightset");
                 const techAPIFormat = await techResponse.json() as APIFormat;
 
-                if (techAPIFormat.state != 0) {
+                if (techResponse.status != 200) {
                     if (fromExisting) acceptButton.dispatchEvent(new Event("click"));
                     else cancelButton.dispatchEvent(new Event("click")); //todo: err message
                     return;
@@ -196,7 +196,7 @@ async function techToEditableRow(technique: Technique) {
             if (!fromExisting) {
                 const response = await fetch("/api/technique/Mayoset");
                 const format = await response.json() as APIFormat;
-                if (format.state != 0) {
+                if (response.status != 200) {
                    cancelButton.dispatchEvent(new Event("click"));
                    return;
                 }
@@ -245,7 +245,7 @@ async function techToEditableRow(technique: Technique) {
             if (!fromExisting) {
                 const response = await fetch("/api/technique/Superset");
                 const format = await response.json() as APIFormat;
-                if (format.state != 0) {
+                if (response.status != 200) {
                     if (fromExisting) acceptButton.dispatchEvent(new Event("click"));
                     else cancelButton.dispatchEvent(new Event("click"));
                     return;

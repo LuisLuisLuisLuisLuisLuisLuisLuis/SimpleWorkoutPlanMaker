@@ -1,7 +1,0 @@
-// homepage
-
-
-
-export function showHomePage() {
-
-}
