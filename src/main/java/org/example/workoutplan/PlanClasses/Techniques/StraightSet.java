@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import org.example.workoutplan.PlanClasses.Exercises.Exercise;
+import org.example.workoutplan.PlanClasses.WaysOfProgress.Progress;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -48,10 +49,18 @@ public class StraightSet extends Technique{
         return workingSets;
     }
 
-    public StraightSet(int rest, Exercise exercise) {
+    /**
+     * @param rest Rest between sets
+     * @param exercise Exercise
+     * @param workingsets Number of mock workingsets to initialize this with.
+     */
+    public StraightSet(int rest, Exercise exercise, int workingsets) {
         this();
         this.rest = rest;
         this.exercise = exercise;
+        for (int i = 0; i < workingsets; i++) {
+            this.workingSets.add(new WorkingSet(12,0,new Progress(1, Progress.ProgressUnit.KILOS)));
+        }
     }
 
     @JsonCreator

@@ -157,7 +157,14 @@ public class Controller {
 
     @GetMapping("/api/add_mock_plan")
     public void addMockPlan() {
+        logger.log(Level.INFO, "ADDING MOCK PLAN");
         mesoRepoService.save(MockPlans.makeMockPlan(exerciseRepoService));
+    }
+
+    @GetMapping("/api/add_ppls")
+    public void addPPLS() {
+        logger.log(Level.INFO, "ADDING PPL");
+        mesoRepoService.save(MockPlans.ppls(exerciseRepoService));
     }
 
     @GetMapping("/api/del_plan_name/{name}")

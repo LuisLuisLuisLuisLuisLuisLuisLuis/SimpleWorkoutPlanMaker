@@ -21,7 +21,11 @@ public final class Exercises {
     public static Exercise FLLift = new Exercise("Front Lever Lift", "From a dead hang, lift into a front lever progression of your choice, then come down again.", List.of(Muscles.Lats), List.of());
     public static Exercise FLRaise = new Exercise("Front Lever Raises", "From a front lever progression of your choice, lift into an inverted hang. Then lower into your front lever progression.", List.of(Muscles.Lats), List.of());
     public static Exercise FLRow = new Exercise("Front Lever Row", "Perform rows in a front lever progression of your choice.", List.of(Muscles.Lats), List.of());
-    public static List<Exercise> pull = List.of(Shrug, DBRow, Tripod, BBRow, Acrossbodycurl, BWRow, DBCurl, HammerCurl, Pullups, Chinup, NeutralPullup, FLLift, FLRaise, FLRow);
+    public static Exercise ArcherPLU = new Exercise("Archer Pullup", "Perform pullups but keep one arm straight", List.of(Muscles.Lats, Muscles.Brachialis, Muscles.Brachioradialis), List.of());
+    public static Exercise RvFly = new Exercise("Reverse Fly", "Reverse Fly", List.of(Muscles.RearDelt), List.of());
+    public static Exercise IncCurl = new Exercise("Incline curl", "Perform dumbbell curls lying on an incline but ideally flat bench.", List.of(Muscles.Biceps), List.of());
+    public static List<Exercise> pull = List.of(Shrug, DBRow, Tripod, BBRow, Acrossbodycurl, BWRow, DBCurl, HammerCurl, Pullups, Chinup, NeutralPullup, FLLift, FLRaise, FLRow, ArcherPLU, RvFly, IncCurl);
+
 
     //push
     public static Exercise BW_Fly = new Exercise("Bodyweight Fly", "Hang rings from a bar. Hold them as if you were to do pushpus on them but instead, move your arms like you do in dumbbell flys.", List.of(Muscles.Pecs), List.of(Muscles.FrontDelt));
@@ -35,7 +39,7 @@ public final class Exercises {
     public static Exercise PlanchePress = new Exercise("Planche Press", "From a planche progression of your choice, press into a handstand, then lower back into your planche progression.", List.of(Muscles.FrontDelt), List.of(Muscles.UpperChest, Muscles.SerratusAnt));
     public static Exercise PseudoPlanchePress = new Exercise("Pseudo Planche Press", "From a planche lean, press into a pike handstand, then lower back into the planche lean.", List.of(Muscles.FrontDelt), List.of(Muscles.UpperChest, Muscles.SerratusAnt));
     public static Exercise PlanchePSU = new Exercise("Planche PSU", "Perform pushups in a planche progression of your choice.", List.of(Muscles.FrontDelt), List.of(Muscles.UpperChest, Muscles.SerratusAnt));
-    public static Exercise Pushup = new Exercise("Pushup", "Perform pushups with at least shoulder wide hand placement. Keep the shoulder blades retracted throughout, exposing the pectoral muscles. Lean slightly forward when going down and press back when going up.", List.of(Muscles.Pecs), List.of(Muscles.Triceps, Muscles.FrontDelt));
+    public static Exercise Pushup = new Exercise("Pushup", "Shoulder wide hands, go deep. If possible, elevate your hands so you can go deeper. Keep the shoulder blades retracted throughout, exposing the pectoral muscles. Lean slightly forward when going down and press back when going up.", List.of(Muscles.Pecs), List.of(Muscles.Triceps, Muscles.FrontDelt));
     public static Exercise DB_UprightRow = new Exercise("Dumbbell upright rows", "Hold a pair of dumbbells in front of your hips or slightly to the side. Pull them straight up to the level of your shoulders, then let them down. You can do this a bit explosively, but not extensively.", List.of(Muscles.SideDelt), List.of());
     public static Exercise DBTricEx = new Exercise("Triceps extensions", "Lie down on a bench and lift a pair of dumbbells over your head. Then lower them down to the sides and behind your head", List.of(Muscles.Triceps), List.of());
     public static Exercise OHE = new Exercise("Overhead triceps extensions", "Hold a pair of dumbbells (or only one at a time) over your head. Then lower them down behind your head", List.of(Muscles.Triceps), List.of());
@@ -46,16 +50,22 @@ public final class Exercises {
     public static Exercise BBOHP = new Exercise("Barbell overhead press", "Barbell overhead press", List.of(Muscles.Triceps, Muscles.FrontDelt), List.of());
     public static Exercise DBOHP = new Exercise("Dumbbell overhead press", "Dumbbell overhead press", List.of(Muscles.Triceps, Muscles.FrontDelt), List.of());
     public static Exercise SR = new Exercise("Dumbbell side raises", "Hold a pair of dumbbells at your sides. Raise them up at least until shoulder heigt, then lower down.", List.of(Muscles.SideDelt), List.of());
+    public static Exercise SRLying = new Exercise("Lying dumbbell side raises", "Perform side raises unilaterally while lying on your side.", List.of(Muscles.SideDelt), List.of());
+    public static Exercise ArcherPSU = new Exercise("Archer pushup", "Perform pushups but keep one arm straight", List.of(Muscles.FrontDelt, Muscles.Triceps, Muscles.Pecs), List.of());
     public static List<Exercise> push = List.of(BW_Fly, BWTricEx, BenchDips, DiamondPSU, Fly, Fly_Upper, PseudoplPSU, PlancheLifts, PlanchePress, PseudoPlanchePress,
-            PlanchePSU, Pushup, DB_UprightRow, DBTricEx, OHE, DBBench, DBIncBench, BBIncBench, BBBench, BBOHP, DBOHP, SR);
+            PlanchePSU, Pushup, DB_UprightRow, DBTricEx, OHE, DBBench, DBIncBench, BBIncBench, BBBench, BBOHP, DBOHP, SR, ArcherPSU, SRLying);
 
     //corrective
     public static Exercise AD = new Exercise("Angels and Devils", "Perform snow angels but lying on your belly instead. Let the hands touch at the top and also behind your back.", List.of(Muscles.RotatorCuff, Muscles.LowerTraps), List.of());
     public static Exercise VW = new Exercise("Vs and Ws", "V: Bend at the hips until your upper body is almost parallel to the ground. Let your arms hang down. Then, lift your arms in front of you as high as you can while keeping them straight. Your upper body and arms should form a 'Y' shape at the top. Don't shrug your shoulders up but keep them down and back.\nW: Bend at the hips until your upper body is almost parallel to the ground. Let your arms hang down. Then, lift your hands and arms up to form a 'W' shape with your head and hands until your hands are at the height of your head. At the top, your elbows should have a 90 degree bend and your palms should face your head.\nFirst, perform a set of Vs, then perform a set of Ws.", List.of(Muscles.RotatorCuff, Muscles.LowerTraps), List.of(Muscles.LowerBack));
     public static Exercise ExRt = new Exercise("DB external rotations", "Lie on one side with a dumbbell in your upper hand, elbow bent 90 degrees. Rotate your arm outward.", List.of(Muscles.RotatorCuff), List.of());
-    public static Exercise ActiveHang = new Exercise("Active hang", "From a dead hang, bring your shoulders down and back. Then lower down again into a dead hang", List.of(Muscles.RotatorCuff, Muscles.LowerTraps, Muscles.Rhomboids), List.of());
+    public static Exercise ActiveHang = new Exercise("Scapular pullups", "From a dead hang, bring your shoulders down and back. Then lower down again into a dead hang", List.of(Muscles.RotatorCuff, Muscles.LowerTraps, Muscles.Rhomboids), List.of());
     public static Exercise DeadHang = new Exercise("Dead hang", "Hang from a bar", List.of(Muscles.Grip), List.of());
-    public static List<Exercise> corrective = List.of(AD, VW, ExRt, ActiveHang, DeadHang);
+    public static Exercise Dead1Arm = new Exercise("1 Arm hang", "Hang with 1 arm from a bar", List.of(Muscles.Grip), List.of());
+    public static Exercise BBTwist = new Exercise("Barbell twists", "Pick up a barbell with some light weight (over or underhand grip). Rotate it backwards or forwards in your hands for as long as you can.", List.of(Muscles.Grip), List.of());
+    public static Exercise Depression = new Exercise("Scapular depression", "Get on P-bars and push your scapulas down and forward", List.of(Muscles.SerratusAnt), List.of());
+    public static Exercise ScapPSU = new Exercise("Scapular pushups", "Perform pushups but only move your scapulas", List.of(Muscles.SerratusAnt), List.of());
+    public static List<Exercise> corrective = List.of(AD, VW, ExRt, ActiveHang, DeadHang, Depression, ScapPSU, BBTwist, Dead1Arm);
 
     //legs
     public static Exercise CalveRaise = new Exercise("Calve raise", "Stand on the edge of a stair or something similar. Stand on the ball of your feet so that your heels can drop down. Drop down your heels slowly. Pause at the bottom, then come back up. You don't need to come up so much that you stand on your toes. Lifting to a neutral position suffices.", List.of(Muscles.Calves), List.of());
@@ -70,7 +80,9 @@ public final class Exercises {
     public static Exercise FrontSquat = new Exercise("Front Squat", "Front squat. Watch technique guide for more information.", List.of(Muscles.Quads), List.of(Muscles.Glutes));
     public static Exercise Shrimp = new Exercise("Shrimp Squat", "Shrimp Squat. Perfrom squats on one leg until. Go as deep as you can until your other leg's knee touches the ground.", List.of(Muscles.Quads), List.of());
     public static Exercise SlowStepUp = new Exercise("Step up (slow)", "Step onto a bench with one leg, then lower back down but don't touch the ground.", List.of(Muscles.Quads), List.of(Muscles.Glutes));
-    public static List<Exercise> legs = List.of(CalveRaise_unilat, CalveRaise, CalveSquat, Deadlift, RDL, RvGluteLunge, RvLunge, RvSprinter, BackSquat, FrontSquat, Shrimp, SlowStepUp);
+    public static Exercise BSS = new Exercise("Bulgarian Split Squat", "Bulgarian Split Squat", List.of(Muscles.Quads, Muscles.Glutes), List.of());
+    public static Exercise BWlegex = new Exercise("Leg extensions (bodyweight)", "Get on your knees and with straight hips, lean back until you touch your heels. Use a band for assistance if needed.", List.of(Muscles.Quads), List.of());
+    public static List<Exercise> legs = List.of(CalveRaise_unilat, CalveRaise, CalveSquat, Deadlift, RDL, RvGluteLunge, RvLunge, RvSprinter, BackSquat, FrontSquat, Shrimp, SlowStepUp, BSS, BWlegex);
 
     public static Exercise LegRaise = new Exercise("Leg raise", "Hang from a bar and raise your straight legs up. To make it easier, only raise your knees up. At the top, your hips should be bent by at least 90 degrees.", List.of(Muscles.LowerAbs), List.of());
     public static Exercise LyingLegRaise = new Exercise("Leg raise (lying)", "Lie down on your back and raise your straight legs up. Don't arch your lower back.", List.of(Muscles.LowerAbs), List.of());

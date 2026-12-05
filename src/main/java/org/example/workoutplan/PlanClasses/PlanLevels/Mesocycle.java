@@ -36,6 +36,7 @@ public class Mesocycle {
 
     private String name;
 
+    @Column(length = 2000)
     private String description;
 
     public String getName() {
