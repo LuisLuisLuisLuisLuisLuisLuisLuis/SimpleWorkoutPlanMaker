@@ -21,7 +21,7 @@ export class MicroView {
         // const caption = document.createElement("caption");
         // caption.textContent = micro.name;
         // this.rootTable.caption = caption;
-        this.rootTable.style.minWidth = "690px";    //so that edit and delete buttons dont get stacked ontop of ea/o.
+        this.rootTable.style.minWidth = "1290px";    //so that edit and delete buttons dont get stacked ontop of ea/o.
         this.rootTable.style.overflow = "auto";
     }
 
@@ -283,6 +283,7 @@ export class MicroView {
     addUnitHeader(unit: TrainingUnit) {
 
         const th = document.createElement("th");
+        th.style.width = "420px";
 
         const editBt = document.createElement("button");
         const delBt = document.createElement("button");

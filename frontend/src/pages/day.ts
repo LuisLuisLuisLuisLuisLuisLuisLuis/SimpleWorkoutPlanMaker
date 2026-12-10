@@ -15,6 +15,7 @@ import {copyProps} from "../Util.ts";
 
 export function makeDayView(day: TrainingDay):HTMLTableElement {
     const table: HTMLTableElement = document.createElement("table");
+    table.style.width = "100%";
 
     const thead = document.createElement("thead");
     for (const x of ["", "Exercise", "Sets", "Progress", ""]) {
@@ -111,7 +112,6 @@ async function techToEditableRow(technique: Technique) {
     buttonCell.appendChild(cancelButton);
 
     selectTechniqueDropdown.addEventListener("change", async () => {
-        acceptButton.disabled = false;
         exCell.replaceChildren();
         setCell.replaceChildren();
         progCell.replaceChildren();
@@ -136,6 +136,7 @@ async function techToEditableRow(technique: Technique) {
             const chooseExDropdownStuff = await makeChooseExerciseDropdown();
             const chooseExDropdown = chooseExDropdownStuff.selectExercises;
             exCell.replaceChildren(chooseExDropdown);   // always replace children of these cells
+            acceptButton.disabled = false;
             chooseExDropdown.addEventListener("change", () => {
                 straightset.exercise = (chooseExDropdownStuff.exercises)[chooseExDropdown.selectedIndex];
             });
@@ -190,6 +191,7 @@ async function techToEditableRow(technique: Technique) {
 
             progCell.replaceChildren(selectProgressDropdown);
             selectProgressDropdown.dispatchEvent(new Event("change"));
+            acceptButton.disabled = false;
 
         } else if (selectTechniqueDropdown.options[selectTechniqueDropdown.selectedIndex].textContent === "Rep match") {
             let mayoset: MayoSet = {description: "", exercise: {name: "", primaryTargets: [], secondaryTargets: []}, initialRest: 0, multiplier: 0, name: "", rest: 0, workingSet: {progress: {increment: 1, progressUnit: ProgressUnit.REPS}, reps: 0, weight: 0}};
@@ -238,6 +240,7 @@ async function techToEditableRow(technique: Technique) {
             });
             progCell.replaceChildren(selectProgressDropdown);
             selectProgressDropdown.dispatchEvent(new Event("change"));
+            acceptButton.disabled = false;
 
         } else if (selectTechniqueDropdown.options[selectTechniqueDropdown.selectedIndex].textContent === "Super set") {
             let superset: SuperSet = {description: "", exercises: [], name: "", setMatrix: []};
@@ -289,10 +292,10 @@ async function techToEditableRow(technique: Technique) {
 
                 const chooseExDropdownStuff= await makeChooseExerciseDropdown();
                 const chooseExDropdown = chooseExDropdownStuff.selectExercises;
+                newExRow.appendChild(chooseExDropdown);
                 chooseExDropdown.addEventListener("change", () => {
                     superset.exercises[getIndex()] = (chooseExDropdownStuff.exercises[chooseExDropdown.selectedIndex]);    // change the exercise
                 });
-                newExRow.appendChild(chooseExDropdown);
 
                 if (exAndSets == null) {
                     superset.exercises.push(chooseExDropdownStuff.exercises[chooseExDropdown.selectedIndex]);  // add the new exercise.
@@ -407,6 +410,7 @@ async function techToEditableRow(technique: Technique) {
                     });
                 }
             }
+            acceptButton.disabled = false;
         }
     });
 
@@ -503,6 +507,7 @@ function techToRow (day: TrainingDay, technique: Technique, table: HTMLTableElem
     const setsCell = document.createElement("td");
     const progCell = document.createElement("td");
     const buttonCell = document.createElement("td");
+    nameCell.style.textWrap = "balance"
     setsCell.style.textAlign = "center";
     buttonCell.style.textAlign = "center";
     buttonCell.style.verticalAlign = "middle"

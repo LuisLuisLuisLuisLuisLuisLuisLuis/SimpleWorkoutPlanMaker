@@ -94,7 +94,7 @@ async function makePlansList() {
     root.append(caption, listroot);
     const newplanBt = document.createElement("button");
     newplanBt.style.marginBottom = "6px"
-    newplanBt.textContent = "New Plan";
+    newplanBt.textContent = "📝 New Plan";
     newplanBt.addEventListener("click" ,() => {
         window.location.pathname = "/plans/new";
     });
@@ -103,8 +103,8 @@ async function makePlansList() {
         const mesoLi = document.createElement("li");
         const viewBt = document.createElement("button");
         const delBt = document.createElement("button");
-        viewBt.textContent = "View";
-        delBt.textContent = "Delete";
+        viewBt.textContent = "🗓️ View";
+        delBt.textContent = "🗑️ Delete";
 
         viewBt.addEventListener("click", async () =>  {
             const promise = await fetch("/api/plans/" + nameAndId.id);
