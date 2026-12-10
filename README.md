@@ -41,15 +41,11 @@ You can reorder the exercises in a day via drag-and-drop.
 
 **🖥️ The API**
 
-The app exposes an API at ``localhost:8080/api``. The following actions are possible:
+The app exposes an API at ``localhost:8080/api``. The following are some of the possible queries:
 
 - add another instance of PPLS to the database: ``/api/add_ppls``.
 - Delete a plan by name: ``/api/del_plan_name/{name}``
-- Delete a plan by ID: ``/api/del_plan_id/{id}``
-- List all plans: ``/api/listplans``
-- Fetch a plan: ``/api/plans/{mesoID}/{microN}/{unitN}/{dayN}``
 - Fetch an exercise: ``/api/exercises/{name}``
 - Fetch a set style: ``/api/technique/{technique}``
 - Fetch a progress style: ``/api/progress/{progress}``
-- Save a plan (put): ``/api/savemeso``
 - Initialize the DB (should not be necessary): ``/api/putMusclesAndExes`` 
