@@ -1,4 +1,4 @@
-**What is this?**
+**🤔 What is this?**
 
 This app allows you to create a workout plan.
 It runs locally in your browser.
@@ -7,7 +7,7 @@ It runs locally in your browser.
 1) Make sure you've got ``docker`` installed. Check by running ``docker --version`` in the console.
 If you're on Windows and thus using Docker Desktop, launch Docker Desktop.
 2) In the root directory, run ``docker compose up``
-3) This will start the app under localhost:8080. You can visit the app in your browser by navigating to ``localhost:8080``
+3) This will start the app at ``localhost:8080``. You can visit the app in your browser by navigating to ``localhost:8080``
  
 **👍 How to use**
 
@@ -27,7 +27,7 @@ You can change the order of days within a unit via drag-and-drop but you cannot 
 
 When adding an exercise to a day, you get to choose the following parameters:
 1) The style of set:
-   1) regular straight sets
+   1) Regular straight sets
    2) Rep match set, where you perform one set and then keep pushing until you've reached a certain rep goal
    3) Super set, where you perform multiple exercises after each other
 2) The exercise. The app offers a range of calisthenics and free weight exercises.
@@ -43,7 +43,7 @@ You can reorder the exercises in a day via drag-and-drop.
 
 The app exposes an API at ``localhost:8080/api``. The following are some of the possible queries:
 
-- add another instance of PPLS to the database: ``/api/add_ppls``.
+- Add another instance of PPLS to the database: ``/api/add_ppls``.
 - Delete a plan by name: ``/api/del_plan_name/{name}``
 - Fetch an exercise: ``/api/exercises/{name}``
 - Fetch a set style: ``/api/technique/{technique}``
