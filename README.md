@@ -1,4 +1,4 @@
-**🤔 What is this?**
+**🏋️💻 What is this?**
 
 This app allows you to create a workout plan.
 It runs locally in your browser.
