@@ -1,6 +1,6 @@
 package org.example.workoutplan.PlanClasses.Muscles;
 
-import java.util.List;
+import java.util.Set;
 
 public class Muscles {
     public static Muscle Biceps = new Muscle("Biceps");
@@ -28,7 +28,7 @@ public class Muscles {
     public static Muscle UpperAbs = new Muscle("UpperAbs");
     public static Muscle UpperChest = new Muscle("UpperChest");
 
-    public static List<Muscle> allMuscles = List.of(
+    public static Set<Muscle> allMuscles = Set.of(
             Biceps,
             Brachialis,
             Brachioradialis,
